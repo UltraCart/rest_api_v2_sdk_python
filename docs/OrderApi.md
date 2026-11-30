@@ -523,8 +523,64 @@ Cancel an order on the UltraCart account, with the options in the request body. 
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
+```python
+"""
+OrderApi.cancel_order_with_options() cancels an order, the same as cancel_order(), with the options in a request body.
+An empty OrderCancelRequest behaves exactly like cancel_order().
 
-(No example for this operation).
+Options:
+- reject_reason:          stored on the order when it is rejected without a refund (Accounts Receivable, Pre-order,
+                          Quote or Hold), the same as the reject reason in the backend.  Reasons are configured at
+                          Home -> Configuration -> Order Management -> Refund/Reject Reasons
+- lock_self_ship_orders:  prevent the order from shipping during the refund process
+- skip_refund_and_hold:   skip the refund and move the order to the Held Orders department
+
+Rejecting an order in Accounts Receivable:
+- The customer is not emailed.
+- A rejected auto order rebill leaves the auto order active, so it rebills on its next cycle.
+- Rejecting the auto order's original order cancels the auto order, because the first payment never succeeded.
+
+Restrictions (the same as cancel_order()):
+1) Cannot cancel completed orders
+2) Cannot cancel already rejected orders
+3) Cannot cancel orders transmitted to fulfillment center
+4) Cannot cancel orders queued for distribution center transmission
+
+Requires SDK 4.1.260 or later.
+"""
+
+from samples import api_client
+from ultracart.apis import OrderApi
+from ultracart.models import OrderCancelRequest
+from ultracart import ApiException
+import logging
+
+# Configure logging
+logging.basicConfig(level=logging.ERROR)
+logger = logging.getLogger(__name__)
+
+try:
+    order_api = OrderApi(api_client())
+
+    order_id = 'DEMO-0009104436'
+
+    cancel_request = OrderCancelRequest(reject_reason='Card declined')
+
+    api_response = order_api.cancel_order_with_options(order_id, cancel_request)
+
+    if api_response.error:
+        logger.error(api_response.error.developer_message)
+        logger.error(api_response.error.user_message)
+        print('Order could not be canceled. See Python error log.')
+        exit()
+
+    if api_response.success:
+        print('Order was canceled successfully.')
+
+except ApiException as e:
+    logger.error(f"API Exception: {e}")
+    print('Order could not be canceled due to an API error.')
+```
 
 
 
@@ -3405,8 +3461,45 @@ Queues the update billing email to the customer on an order in Accounts Receivab
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
+```python
+from ultracart import ApiException
+from ultracart.apis import OrderApi
+from samples import api_client
 
-(No example for this operation).
+# OrderApi.send_update_billing_email() emails the customer a link to update their billing information on an order
+# that is in Accounts Receivable.  It is the API version of the "Send Billing Update" button on the
+# Accounts Receivable Process Payment screen.  The email goes out within a minute.
+#
+# While the order is less than 7 days old, UltraCart sends a reminder every 2 days after this email.
+#
+# The call is refused (HTTP 400, raised as an ApiException) when:
+# - the order is not in Accounts Receivable
+# - the order does not have a valid email address
+# - the update billing email is turned off for the account
+# - a StoreFront communication flow handles unprocessed payments for the order (the flow emails the customer instead)
+# - this method already sent the email for the order in the last 24 hours
+#
+# Requires SDK 4.1.260 or later.
+
+order_api = OrderApi(api_client())
+
+order_id = 'DEMO-0009104436'
+
+try:
+    api_response = order_api.send_update_billing_email(order_id)
+except ApiException as e:
+    # The reason for a refusal is in the response body.
+    print(f"Exception when calling OrderApi->send_update_billing_email: {e}")
+    exit()
+
+if hasattr(api_response, 'error') and api_response.error is not None:
+    print(f"Developer Message: {api_response.error.developer_message}")
+    print(f"User Message: {api_response.error.user_message}")
+    exit()
+
+if api_response.success:
+    print('Update billing email was queued.')
+```
 
 
 

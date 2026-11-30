@@ -44,6 +44,7 @@ def lazy_import():
     from ultracart.model.sfvb_item_preorder_children_request import SfvbItemPreorderChildrenRequest
     from ultracart.model.sfvb_item_preorder_request import SfvbItemPreorderRequest
     from ultracart.model.sfvb_item_pricing_request import SfvbItemPricingRequest
+    from ultracart.model.sfvb_item_translation_batch_row import SfvbItemTranslationBatchRow
     from ultracart.model.sfvb_item_variations_request import SfvbItemVariationsRequest
     from ultracart.model.sfvb_redirect_delete_row import SfvbRedirectDeleteRow
     from ultracart.model.sfvb_site_seo_request import SfvbSiteSeoRequest
@@ -63,6 +64,7 @@ def lazy_import():
     globals()['SfvbItemPreorderChildrenRequest'] = SfvbItemPreorderChildrenRequest
     globals()['SfvbItemPreorderRequest'] = SfvbItemPreorderRequest
     globals()['SfvbItemPricingRequest'] = SfvbItemPricingRequest
+    globals()['SfvbItemTranslationBatchRow'] = SfvbItemTranslationBatchRow
     globals()['SfvbItemVariationsRequest'] = SfvbItemVariationsRequest
     globals()['SfvbRedirectDeleteRow'] = SfvbRedirectDeleteRow
     globals()['SfvbSiteSeoRequest'] = SfvbSiteSeoRequest
@@ -110,6 +112,7 @@ class SfvbApprovalCreateRequest(ModelNormal):
             'ITEM.PREORDER': "item.preorder",
             'ITEM.VARIATIONS': "item.variations",
             'ITEM.DEFAULT_PAGE': "item.default_page",
+            'ITEM.TRANSLATION_BATCH': "item.translation_batch",
             'TWILIO_ACCOUNT.DELETE': "twilio_account.delete",
             'SENDING_DOMAIN.DELETE': "sending_domain.delete",
             'SEQUENCE_STEP.DELETE': "sequence_step.delete",
@@ -174,6 +177,7 @@ class SfvbApprovalCreateRequest(ModelNormal):
             'item_preorder': (SfvbItemPreorderRequest,),  # noqa: E501
             'item_preorder_children': (SfvbItemPreorderChildrenRequest,),  # noqa: E501
             'item_pricing': (SfvbItemPricingRequest,),  # noqa: E501
+            'item_translation_rows': ([SfvbItemTranslationBatchRow],),  # noqa: E501
             'item_variations': (SfvbItemVariationsRequest,),  # noqa: E501
             'params': (SfvbApprovalParams,),  # noqa: E501
             'postcard_test_mail': (SfvbCommsTestPostcardRequest,),  # noqa: E501
@@ -205,6 +209,7 @@ class SfvbApprovalCreateRequest(ModelNormal):
         'item_preorder': 'item_preorder',  # noqa: E501
         'item_preorder_children': 'item_preorder_children',  # noqa: E501
         'item_pricing': 'item_pricing',  # noqa: E501
+        'item_translation_rows': 'item_translation_rows',  # noqa: E501
         'item_variations': 'item_variations',  # noqa: E501
         'params': 'params',  # noqa: E501
         'postcard_test_mail': 'postcard_test_mail',  # noqa: E501
@@ -271,6 +276,7 @@ class SfvbApprovalCreateRequest(ModelNormal):
             item_preorder (SfvbItemPreorderRequest): [optional]  # noqa: E501
             item_preorder_children (SfvbItemPreorderChildrenRequest): [optional]  # noqa: E501
             item_pricing (SfvbItemPricingRequest): [optional]  # noqa: E501
+            item_translation_rows ([SfvbItemTranslationBatchRow]): For item.translation_batch, exactly the rows the batch will send - the dry run's change rows, each with merchant_item_oid, field, language, text and current_sha256.  UltraCart keeps only their hash.. [optional]  # noqa: E501
             item_variations (SfvbItemVariationsRequest): [optional]  # noqa: E501
             params (SfvbApprovalParams): [optional]  # noqa: E501
             postcard_test_mail (SfvbCommsTestPostcardRequest): [optional]  # noqa: E501
@@ -379,6 +385,7 @@ class SfvbApprovalCreateRequest(ModelNormal):
             item_preorder (SfvbItemPreorderRequest): [optional]  # noqa: E501
             item_preorder_children (SfvbItemPreorderChildrenRequest): [optional]  # noqa: E501
             item_pricing (SfvbItemPricingRequest): [optional]  # noqa: E501
+            item_translation_rows ([SfvbItemTranslationBatchRow]): For item.translation_batch, exactly the rows the batch will send - the dry run's change rows, each with merchant_item_oid, field, language, text and current_sha256.  UltraCart keeps only their hash.. [optional]  # noqa: E501
             item_variations (SfvbItemVariationsRequest): [optional]  # noqa: E501
             params (SfvbApprovalParams): [optional]  # noqa: E501
             postcard_test_mail (SfvbCommsTestPostcardRequest): [optional]  # noqa: E501
