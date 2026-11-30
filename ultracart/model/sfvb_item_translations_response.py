@@ -150,7 +150,7 @@ class SfvbItemTranslationsResponse(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             fields ([SfvbItemTranslationField]): title, then extended_description.. [optional]  # noqa: E501
-            hash_sha256 (str): Over the English and every reported language of both fields.  Send it as If-Match to change a translation.. [optional]  # noqa: E501
+            hash_sha256 (str): Over the English and every enabled language of both fields, even when one language was asked for.  Send it as If-Match to change a translation.. [optional]  # noqa: E501
             languages ([str]): The languages reported - the storefront's enabled languages other than English, or the one asked for.. [optional]  # noqa: E501
             merchant_item_id (str): The item's merchant item id.. [optional]  # noqa: E501
             merchant_item_oid (int): The item.. [optional]  # noqa: E501
@@ -240,7 +240,7 @@ class SfvbItemTranslationsResponse(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             fields ([SfvbItemTranslationField]): title, then extended_description.. [optional]  # noqa: E501
-            hash_sha256 (str): Over the English and every reported language of both fields.  Send it as If-Match to change a translation.. [optional]  # noqa: E501
+            hash_sha256 (str): Over the English and every enabled language of both fields, even when one language was asked for.  Send it as If-Match to change a translation.. [optional]  # noqa: E501
             languages ([str]): The languages reported - the storefront's enabled languages other than English, or the one asked for.. [optional]  # noqa: E501
             merchant_item_id (str): The item's merchant item id.. [optional]  # noqa: E501
             merchant_item_oid (int): The item.. [optional]  # noqa: E501

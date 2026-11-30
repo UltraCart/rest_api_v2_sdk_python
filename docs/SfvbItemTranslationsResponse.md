@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **fields** | [**[SfvbItemTranslationField]**](SfvbItemTranslationField.md) | title, then extended_description. | [optional] 
-**hash_sha256** | **str** | Over the English and every reported language of both fields.  Send it as If-Match to change a translation. | [optional] 
+**hash_sha256** | **str** | Over the English and every enabled language of both fields, even when one language was asked for.  Send it as If-Match to change a translation. | [optional] 
 **languages** | **[str]** | The languages reported - the storefront&#39;s enabled languages other than English, or the one asked for. | [optional] 
 **merchant_item_id** | **str** | The item&#39;s merchant item id. | [optional] 
 **merchant_item_oid** | **int** | The item. | [optional] 
