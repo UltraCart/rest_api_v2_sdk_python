@@ -48,6 +48,7 @@ docs/AutoOrderEmail.md
 docs/AutoOrderEmailsResponse.md
 docs/AutoOrderItem.md
 docs/AutoOrderItemCancelRequest.md
+docs/AutoOrderItemFrequencyUpdateRequest.md
 docs/AutoOrderItemFutureSchedule.md
 docs/AutoOrderItemOption.md
 docs/AutoOrderItemSimpleSchedule.md
@@ -891,6 +892,7 @@ docs/OrderUpsellCartRequest.md
 docs/OrderUtm.md
 docs/OrderValidationRequest.md
 docs/OrderValidationResponse.md
+docs/OrderWorkflowTags.md
 docs/OrdersResponse.md
 docs/Permission.md
 docs/PointOfSaleLocation.md
@@ -1600,6 +1602,7 @@ ultracart/model/auto_order_email.py
 ultracart/model/auto_order_emails_response.py
 ultracart/model/auto_order_item.py
 ultracart/model/auto_order_item_cancel_request.py
+ultracart/model/auto_order_item_frequency_update_request.py
 ultracart/model/auto_order_item_future_schedule.py
 ultracart/model/auto_order_item_option.py
 ultracart/model/auto_order_item_simple_schedule.py
@@ -2428,6 +2431,7 @@ ultracart/model/order_upsell_cart_request.py
 ultracart/model/order_utm.py
 ultracart/model/order_validation_request.py
 ultracart/model/order_validation_response.py
+ultracart/model/order_workflow_tags.py
 ultracart/model/orders_response.py
 ultracart/model/permission.py
 ultracart/model/point_of_sale_location.py

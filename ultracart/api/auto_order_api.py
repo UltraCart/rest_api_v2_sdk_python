@@ -28,6 +28,7 @@ from ultracart.model.auto_order_cancel_reasons_response import AutoOrderCancelRe
 from ultracart.model.auto_order_consolidate import AutoOrderConsolidate
 from ultracart.model.auto_order_emails_response import AutoOrderEmailsResponse
 from ultracart.model.auto_order_item_cancel_request import AutoOrderItemCancelRequest
+from ultracart.model.auto_order_item_frequency_update_request import AutoOrderItemFrequencyUpdateRequest
 from ultracart.model.auto_order_payment_update_request import AutoOrderPaymentUpdateRequest
 from ultracart.model.auto_order_properties_update_request import AutoOrderPropertiesUpdateRequest
 from ultracart.model.auto_order_query import AutoOrderQuery
@@ -1108,6 +1109,76 @@ class AutoOrderApi(object):
                     'auto_order_oid': 'path',
                     'auto_order_item_oid': 'path',
                     'auto_order_add_ons_update_request': 'body',
+                    'expand': 'query',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json; charset=UTF-8'
+                ]
+            },
+            api_client=api_client
+        )
+        self.update_auto_order_item_frequency_endpoint = _Endpoint(
+            settings={
+                'response_type': (AutoOrderResponse,),
+                'auth': [
+                    'ultraCartOauth',
+                    'ultraCartSimpleApiKey'
+                ],
+                'endpoint_path': '/auto_order/auto_orders/{auto_order_oid}/items/{auto_order_item_oid}/frequency',
+                'operation_id': 'update_auto_order_item_frequency',
+                'http_method': 'PUT',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'auto_order_oid',
+                    'auto_order_item_oid',
+                    'auto_order_item_frequency_update_request',
+                    'expand',
+                ],
+                'required': [
+                    'auto_order_oid',
+                    'auto_order_item_oid',
+                    'auto_order_item_frequency_update_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'auto_order_oid':
+                        (int,),
+                    'auto_order_item_oid':
+                        (int,),
+                    'auto_order_item_frequency_update_request':
+                        (AutoOrderItemFrequencyUpdateRequest,),
+                    'expand':
+                        (str,),
+                },
+                'attribute_map': {
+                    'auto_order_oid': 'auto_order_oid',
+                    'auto_order_item_oid': 'auto_order_item_oid',
+                    'expand': '_expand',
+                },
+                'location_map': {
+                    'auto_order_oid': 'path',
+                    'auto_order_item_oid': 'path',
+                    'auto_order_item_frequency_update_request': 'body',
                     'expand': 'query',
                 },
                 'collection_format_map': {
@@ -2771,6 +2842,98 @@ class AutoOrderApi(object):
         kwargs['auto_order_add_ons_update_request'] = \
             auto_order_add_ons_update_request
         return self.update_auto_order_item_add_ons_endpoint.call_with_http_info(**kwargs)
+
+    def update_auto_order_item_frequency(
+        self,
+        auto_order_oid,
+        auto_order_item_oid,
+        auto_order_item_frequency_update_request,
+        **kwargs
+    ):
+        """Update an auto order item frequency  # noqa: E501
+
+        Update the frequency of an existing auto order item.  Set fire_flow_trigger to true to fire the auto order frequency change flow trigger.  The item's last auto order step must repeat forever.  Returns the auto order based upon expansion   # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_auto_order_item_frequency(auto_order_oid, auto_order_item_oid, auto_order_item_frequency_update_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            auto_order_oid (int): The auto order oid to update.
+            auto_order_item_oid (int): The auto order item oid to update.
+            auto_order_item_frequency_update_request (AutoOrderItemFrequencyUpdateRequest): Auto order item frequency update request
+
+        Keyword Args:
+            expand (str): The object expansion to perform on the result.  See documentation for examples. [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            _request_auths (list): set to override the auth_settings for an a single
+                request; this effectively ignores the authentication
+                in the spec for a single request.
+                Default is None
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            AutoOrderResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['_request_auths'] = kwargs.get('_request_auths', None)
+        kwargs['auto_order_oid'] = \
+            auto_order_oid
+        kwargs['auto_order_item_oid'] = \
+            auto_order_item_oid
+        kwargs['auto_order_item_frequency_update_request'] = \
+            auto_order_item_frequency_update_request
+        return self.update_auto_order_item_frequency_endpoint.call_with_http_info(**kwargs)
 
     def update_auto_order_item_properties(
         self,

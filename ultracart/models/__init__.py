@@ -53,6 +53,7 @@ from ultracart.model.auto_order_email import AutoOrderEmail
 from ultracart.model.auto_order_emails_response import AutoOrderEmailsResponse
 from ultracart.model.auto_order_item import AutoOrderItem
 from ultracart.model.auto_order_item_cancel_request import AutoOrderItemCancelRequest
+from ultracart.model.auto_order_item_frequency_update_request import AutoOrderItemFrequencyUpdateRequest
 from ultracart.model.auto_order_item_future_schedule import AutoOrderItemFutureSchedule
 from ultracart.model.auto_order_item_option import AutoOrderItemOption
 from ultracart.model.auto_order_item_simple_schedule import AutoOrderItemSimpleSchedule
@@ -881,6 +882,7 @@ from ultracart.model.order_upsell_cart_request import OrderUpsellCartRequest
 from ultracart.model.order_utm import OrderUtm
 from ultracart.model.order_validation_request import OrderValidationRequest
 from ultracart.model.order_validation_response import OrderValidationResponse
+from ultracart.model.order_workflow_tags import OrderWorkflowTags
 from ultracart.model.orders_response import OrdersResponse
 from ultracart.model.permission import Permission
 from ultracart.model.point_of_sale_location import PointOfSaleLocation

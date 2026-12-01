@@ -60,6 +60,7 @@ def lazy_import():
     from ultracart.model.order_tag import OrderTag
     from ultracart.model.order_taxes import OrderTaxes
     from ultracart.model.order_utm import OrderUtm
+    from ultracart.model.order_workflow_tags import OrderWorkflowTags
     globals()['Customer'] = Customer
     globals()['OrderAffiliate'] = OrderAffiliate
     globals()['OrderAutoOrder'] = OrderAutoOrder
@@ -89,6 +90,7 @@ def lazy_import():
     globals()['OrderTag'] = OrderTag
     globals()['OrderTaxes'] = OrderTaxes
     globals()['OrderUtm'] = OrderUtm
+    globals()['OrderWorkflowTags'] = OrderWorkflowTags
 
 
 class Order(ModelNormal):
@@ -205,6 +207,7 @@ class Order(ModelNormal):
             'tags': ([OrderTag],),  # noqa: E501
             'taxes': (OrderTaxes,),  # noqa: E501
             'utms': ([OrderUtm],),  # noqa: E501
+            'workflow_tags': (OrderWorkflowTags,),  # noqa: E501
         }
 
     @cached_property
@@ -253,6 +256,7 @@ class Order(ModelNormal):
         'tags': 'Tags',  # noqa: E501
         'taxes': 'taxes',  # noqa: E501
         'utms': 'utms',  # noqa: E501
+        'workflow_tags': 'workflow_tags',  # noqa: E501
     }
 
     read_only_vars = {
@@ -336,6 +340,7 @@ class Order(ModelNormal):
             tags ([OrderTag]): tags, available only through update, not through insert due to the nature of how tags are handled internally. [optional]  # noqa: E501
             taxes (OrderTaxes): [optional]  # noqa: E501
             utms ([OrderUtm]): UTM clicks.  The zero index is the most recent (last) UTM click. [optional]  # noqa: E501
+            workflow_tags (OrderWorkflowTags): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -461,6 +466,7 @@ class Order(ModelNormal):
             tags ([OrderTag]): tags, available only through update, not through insert due to the nature of how tags are handled internally. [optional]  # noqa: E501
             taxes (OrderTaxes): [optional]  # noqa: E501
             utms ([OrderUtm]): UTM clicks.  The zero index is the most recent (last) UTM click. [optional]  # noqa: E501
+            workflow_tags (OrderWorkflowTags): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
