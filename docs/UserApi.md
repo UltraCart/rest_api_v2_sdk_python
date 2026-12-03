@@ -425,7 +425,7 @@ Insert a user on the UltraCart account.
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 

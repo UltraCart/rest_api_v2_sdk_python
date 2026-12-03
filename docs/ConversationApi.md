@@ -163,7 +163,7 @@ Delete a knowledge base document
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -265,7 +265,7 @@ Sets active=false on the row and the DDB sync record. The Twilio Activity is pre
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -464,7 +464,7 @@ Delete a pbx address
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -616,7 +616,7 @@ Delete a class of service
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -667,7 +667,7 @@ Delete a pbx hardware phone
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -1074,7 +1074,7 @@ Delete a pbx audio file owned by the authenticated user
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -1220,7 +1220,7 @@ Retrieve knowledge base documents
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -1423,7 +1423,7 @@ Retrieve the agents profile
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -1471,7 +1471,7 @@ Returns all custom statuses (active and soft-deactivated) for the merchant.
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -1518,7 +1518,7 @@ Returns ECharts-shaped agent x hour grid for the requested metric (availability,
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -1564,7 +1564,7 @@ Top-line summary: total_agents, avg_available_pct, status_breakdown, per-agent r
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -1613,7 +1613,7 @@ Returns merged status events + PBX calls + chat conversations for the agent on t
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -2057,7 +2057,7 @@ Retrieve an item with sparse variations populated
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -2108,7 +2108,7 @@ Get a pre-signed conversation knowledge base document upload URL
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -2666,7 +2666,7 @@ Retrieve a pbx address
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -2717,7 +2717,7 @@ Retrieve pbx addresses
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -3113,7 +3113,7 @@ Retrieve a single PBX call record with full details
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -3164,7 +3164,7 @@ Retrieve a single class of service
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -3215,7 +3215,7 @@ Retrieve all classes of service for the merchant
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -3263,7 +3263,7 @@ Retrieve audit log entries for class of service enforcement
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -3317,7 +3317,7 @@ Returns the merchant's stored default timezone (IANA name). Falls back to Americ
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -3360,7 +3360,7 @@ Retrieve a pbx hardware phone
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -3411,7 +3411,7 @@ Retrieve pbx hardware phone manufacturers and models for auto-provisioning
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -3459,7 +3459,7 @@ Retrieve pbx hardware phones
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -4152,7 +4152,7 @@ Retrieve voicemail notification capabilities including available channels
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -4299,7 +4299,7 @@ Retrieve a pbx audio file owned by the authenticated user
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -4350,7 +4350,7 @@ Retrieve pbx audio files owned by the authenticated user
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -4492,7 +4492,7 @@ Insert a knowledge base document
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -4595,7 +4595,7 @@ Create a custom status. Enforces a 20-active-status-per-merchant cap and the 50-
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -4799,7 +4799,7 @@ Insert a pbx address
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -4901,7 +4901,7 @@ Create a new class of service
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -4952,7 +4952,7 @@ Insert a pbx hardware phone
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -5258,7 +5258,7 @@ Insert a pbx audio file for the authenticated user
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -5612,7 +5612,7 @@ Protect a pbx phoneNumber from deletion. This is a one-way operation and cannot 
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -5663,7 +5663,7 @@ Purchase a phone number from Twilio. The phone_number must be from the available
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -5714,7 +5714,7 @@ Update a pbx hardware phone
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -5816,7 +5816,7 @@ Paginated search over conversation_agent_status_events_all. Filters: agent_user_
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -5864,7 +5864,7 @@ Aggregated over conversation_agent_status_events_all via date_histogram + terms.
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -5961,7 +5961,7 @@ Search for available phone numbers from Twilio that can be purchased
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -6018,7 +6018,7 @@ Search and list PBX call records with filtering, sorting, and pagination
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -6327,7 +6327,7 @@ Update a custom status. Renaming flows through to the Twilio Activity.
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -6586,7 +6586,7 @@ Update a pbx address
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -6793,7 +6793,7 @@ Update an existing class of service
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -6845,7 +6845,7 @@ Persists the IANA timezone on the Config#<merchant_id>/default DDB record (creat
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -6891,7 +6891,7 @@ Update a pbx hardware phone
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -7255,7 +7255,7 @@ Update a pbx audio file owned by the authenticated user
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 

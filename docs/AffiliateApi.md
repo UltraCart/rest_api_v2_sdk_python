@@ -26,8 +26,49 @@ Delete an affiliate on the UltraCart account.  The affiliate is disabled within 
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
+```python
+"""
+delete_affiliate disables an affiliate within the active affiliate program (a soft delete). The
+affiliate's click and ledger history is preserved; they simply stop appearing in the default
+active-only listings.
 
-(No example for this operation).
+To stay self-contained this sample first inserts a throwaway affiliate, then deletes it using the
+oid returned from the insert. In your own code you would already have the oid.
+This call changes data. Requires the affiliate_write permission.
+"""
+from ultracart.apis import AffiliateApi
+from ultracart.models import Affiliate
+from ultracart import ApiException
+from samples import api_client
+
+
+def main():
+    print('--- delete_affiliate ---')
+
+    affiliate_api = AffiliateApi(api_client())
+
+    try:
+        # Insert an affiliate so we have something to delete.
+        affiliate = Affiliate(
+            first_name='Delete',
+            last_name='Sample',
+            email='delete.sample@example.com',
+            status='Active'
+        )
+        insert_response = affiliate_api.insert_affiliate(affiliate)
+        affiliate_oid = insert_response.affiliate.affiliate_oid
+        print(f'Inserted temporary affiliate, oid = {affiliate_oid}')
+
+        # Now disable (soft delete) it.
+        affiliate_api.delete_affiliate(affiliate_oid)
+        print(f'Deleted (disabled) affiliate oid = {affiliate_oid}')
+    except ApiException as e:
+        print(f'Error: {e}')
+
+
+if __name__ == '__main__':
+    main()
+```
 
 
 
@@ -76,8 +117,50 @@ Retrieves a single affiliate using the specified affiliate oid.
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
+```python
+"""
+get_affiliate retrieves a single affiliate by its oid. Use the optional expand parameter to
+control which child objects are returned.
 
-(No example for this operation).
+To stay self-contained this sample first queries for an affiliate, then re-reads it by oid. In
+your own code you would already have the oid.
+Requires the affiliate_read permission.
+"""
+from ultracart.apis import AffiliateApi
+from ultracart.models import AffiliateQuery
+from ultracart import ApiException
+from samples import api_client
+
+
+def main():
+    print('--- get_affiliate ---')
+
+    affiliate_api = AffiliateApi(api_client())
+
+    try:
+        query_response = affiliate_api.get_affiliates_by_query(AffiliateQuery(status='Active'), limit=1,
+                                                               offset=0, sort='affiliate_oid')
+
+        affiliates = query_response.get('affiliates', [])
+        if len(affiliates) == 0:
+            print('No affiliates found to retrieve. Run insert_affiliate.py first.')
+            return
+
+        affiliate_oid = affiliates[0].affiliate_oid
+        api_response = affiliate_api.get_affiliate(affiliate_oid)
+        affiliate = api_response.affiliate
+
+        print(f'Affiliate oid {affiliate.get("affiliate_oid")}')
+        print(f'  Name:   {affiliate.get("first_name")} {affiliate.get("last_name")}')
+        print(f'  Email:  {affiliate.get("email")}')
+        print(f'  Status: {affiliate.get("status")}')
+    except ApiException as e:
+        print(f'Error: {e}')
+
+
+if __name__ == '__main__':
+    main()
+```
 
 
 
@@ -127,8 +210,45 @@ Retrieves a group of affiliates from the account based on a query object.  If no
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
+```python
+"""
+get_affiliates_by_query returns the affiliates that match the supplied criteria. Every field on the
+AffiliateQuery is optional, but you must supply at least one; an empty query returns a 400 bad
+request. Pagination and sort are passed as the limit, offset, and sort parameters
+(maximum limit is 200, default 100).
 
-(No example for this operation).
+This sample searches for active affiliates and prints the first page of results.
+Requires the affiliate_read permission.
+"""
+from ultracart.apis import AffiliateApi
+from ultracart.models import AffiliateQuery
+from ultracart import ApiException
+from samples import api_client
+
+
+def main():
+    print('--- get_affiliates_by_query ---')
+
+    affiliate_api = AffiliateApi(api_client())
+
+    affiliate_query = AffiliateQuery(status='Active')
+
+    try:
+        api_response = affiliate_api.get_affiliates_by_query(affiliate_query, limit=100, offset=0,
+                                                             sort='affiliate_oid')
+
+        affiliates = api_response.get('affiliates', [])
+        print(f'Found {len(affiliates)} active affiliate(s)')
+        for affiliate in affiliates:
+            print(f'  oid {affiliate.get("affiliate_oid")} - {affiliate.get("first_name")} '
+                  f'{affiliate.get("last_name")} <{affiliate.get("email")}>')
+    except ApiException as e:
+        print(f'Error: {e}')
+
+
+if __name__ == '__main__':
+    main()
+```
 
 
 
@@ -288,8 +408,51 @@ Insert an affiliate on the UltraCart account.  The affiliate is created within t
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
+```python
+"""
+insert_affiliate creates a single affiliate within the merchant's active affiliate program. Only
+a handful of fields are required to get started; the rest default sensibly (status defaults to
+Active). The optional send_welcome_email parameter (default False) also emails the affiliate the
+program's welcome letter.
 
-(No example for this operation).
+This sample inserts a new affiliate and prints the oid assigned by the server.
+This call creates data. Requires the affiliate_write permission.
+"""
+from ultracart.apis import AffiliateApi
+from ultracart.models import Affiliate
+from ultracart import ApiException
+from samples import api_client
+
+
+def main():
+    print('--- insert_affiliate ---')
+
+    affiliate_api = AffiliateApi(api_client())
+
+    affiliate = Affiliate(
+        first_name='Sample',
+        last_name='Affiliate',
+        company_name='Sample Affiliate LLC',
+        email='sample.affiliate@example.com',
+        city='Atlanta',
+        state='GA',
+        postal_code='30303',
+        country_code='US',
+        status='Active'
+    )
+
+    try:
+        api_response = affiliate_api.insert_affiliate(affiliate)
+        created = api_response.affiliate
+        print(f'Inserted affiliate, oid = {created.affiliate_oid}')
+        print(f'  {created.get("first_name")} {created.get("last_name")} <{created.get("email")}>')
+    except ApiException as e:
+        print(f'Error: {e}')
+
+
+if __name__ == '__main__':
+    main()
+```
 
 
 
@@ -340,8 +503,42 @@ Sends a welcome email to the specified affiliate using the welcome letter config
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
+```python
+"""
+send_affiliate_welcome_email sends a welcome email to the specified affiliate using the welcome letter
+configured on the merchant's active affiliate program. The only parameter is the affiliate oid.
+Nothing is returned on success.
 
-(No example for this operation).
+Caveats:
+- This sends a real email to the affiliate's email address every time it is called.
+- Requires the affiliate_write permission.
+- If you are creating a new affiliate, insert_affiliate accepts an optional send_welcome_email flag
+  that does the same thing as part of the insert.
+
+Replace the affiliate oid below with one of your own. To find one, call get_affiliates_by_query.
+"""
+from ultracart.apis import AffiliateApi
+from ultracart import ApiException
+from samples import api_client
+
+
+def main():
+    print('--- send_affiliate_welcome_email ---')
+
+    affiliate_api = AffiliateApi(api_client())
+
+    affiliate_oid = 94822
+
+    try:
+        affiliate_api.send_affiliate_welcome_email(affiliate_oid)
+        print(f'Welcome email sent to affiliate oid = {affiliate_oid}')
+    except ApiException as e:
+        print(f'Error: {e}')
+
+
+if __name__ == '__main__':
+    main()
+```
 
 
 
@@ -390,8 +587,52 @@ Update an affiliate on the UltraCart account.  This is a full replacement of the
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
+```python
+"""
+update_affiliate replaces an existing affiliate. This is a full replacement (PUT): any field you
+omit is reset to its default, with the single exception of password, which is left unchanged when
+not supplied. The safe pattern is therefore get -> modify -> update.
 
-(No example for this operation).
+To stay self-contained this sample first inserts an affiliate, then updates its company name.
+This call changes data. Requires the affiliate_write permission.
+"""
+from ultracart.apis import AffiliateApi
+from ultracart.models import Affiliate
+from ultracart import ApiException
+from samples import api_client
+
+
+def main():
+    print('--- update_affiliate ---')
+
+    affiliate_api = AffiliateApi(api_client())
+
+    try:
+        # Insert one so we have something to update.
+        new_affiliate = Affiliate(
+            first_name='Update',
+            last_name='Sample',
+            email='update.sample@example.com',
+            status='Active'
+        )
+        insert_response = affiliate_api.insert_affiliate(new_affiliate)
+        affiliate_oid = insert_response.affiliate.affiliate_oid
+        print(f'Inserted affiliate oid = {affiliate_oid}')
+
+        # Re-read it, change a field, and write the whole object back.
+        existing = affiliate_api.get_affiliate(affiliate_oid).affiliate
+        existing.company_name = 'Updated Company Name LLC'
+
+        updated = affiliate_api.update_affiliate(affiliate_oid, existing).affiliate
+        print(f'Updated affiliate oid = {updated.affiliate_oid}')
+        print(f'  Company is now: {updated.get("company_name")}')
+    except ApiException as e:
+        print(f'Error: {e}')
+
+
+if __name__ == '__main__':
+    main()
+```
 
 
 

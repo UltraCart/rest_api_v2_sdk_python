@@ -39,8 +39,39 @@ Attempts to rebill an auto order using the payment information already on the or
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
+```python
+# attemptAutoOrderRebill attempts to rebill an auto order right now, using the payment information already
+# on the original order.  This is typically used after a rebill failed (for example a declined card) and the
+# customer has since resolved the problem.
+#
+# WARNING: this charges the customer.  It creates a rebill order when the charge succeeds.
+#
+# The attempt is refused if the auto order is scheduled to charge within the next five minutes, or if it was
+# already billed within the last 24 hours.  Both rules guard against double charging.
+# The call runs synchronously and may take some time while the payment gateway is contacted.
+# A declined card is NOT an API error.  Check rebill_attempted, rebill_success, rebill_order_id and
+# failure_reason on the response to learn what happened.
+#
+# If the card needs to be replaced first, see updateAutoOrderPayment (which can also attempt the rebill).
 
-(No example for this operation).
+from ultracart.apis import AutoOrderApi
+from samples import api_client
+
+auto_order_api = AutoOrderApi(api_client())
+
+expand = "items"  # see https://www.ultracart.com/api/#resource_auto_order.html for list
+auto_order_oid = 8864708  # use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+
+api_response = auto_order_api.attempt_auto_order_rebill(auto_order_oid, expand=expand)
+
+print("Rebill attempted: " + str(api_response.rebill_attempted))
+print("Rebill success: " + str(api_response.rebill_success))
+if api_response.rebill_success:
+    print("Rebill order id: " + str(api_response.rebill_order_id))
+else:
+    print("Failure reason: " + str(api_response.failure_reason))
+print(api_response.auto_order)
+```
 
 
 
@@ -748,8 +779,28 @@ Retrieves email delivery records associated with the specified auto order.
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
+```python
+# getAutoOrderEmails retrieves the email delivery records associated with an auto order.
+# Each record describes one email sent for the auto order: the recipient, subject, send date and
+# delivery details (delivered, opened, clicked, bounced or skipped, with the reason when available).
+#
+# This call is read-only.
+#
+# auto_order_oid: the unique identifier of the auto order.  Use getAutoOrdersByQuery or getAutoOrder to find it.
 
-(No example for this operation).
+from ultracart.apis import AutoOrderApi
+from samples import api_client
+
+auto_order_api = AutoOrderApi(api_client())
+
+auto_order_oid = 8516476  # use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+
+api_response = auto_order_api.get_auto_order_emails(auto_order_oid)
+emails = api_response.emails
+
+for email in emails:
+    print(email)
+```
 
 
 
@@ -1473,7 +1524,45 @@ Update an auto order item add ons.  Returns the auto order based upon expansion
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
+# updateAutoOrderItemAddOns updates the add on items attached to a single item of an auto order.
+# Add ons are additional items that ship along with the auto order item on upcoming rebills.
+# Returns the updated auto order, populated according to the expansion requested.
+#
+# Each add on item (AutoOrderAddonItem) has:
+#   item_id: the merchant item id of the add on item
+#   quantity: how many to include
+#   next_x_orders: how many upcoming rebills the add on is included in
+#   free_shipping: true to ship the add on for free
+#   arbitrary_unit_cost: optional unit cost override
+#   options: optional item options as label/value pairs (AutoOrderAddonItemOption)
+#
+# This changes the auto order.  The SDK docs do not say whether add ons left out of the request are kept,
+# so review the item's current add_ons with getAutoOrder first and send the complete list you want.
 
+from ultracart.apis import AutoOrderApi
+from ultracart.models import AutoOrderAddonItemsUpdateRequest, AutoOrderAddonItem
+from samples import api_client
+
+auto_order_api = AutoOrderApi(api_client())
+
+expand = "items"  # see https://www.ultracart.com/api/#resource_auto_order.html for list
+auto_order_oid = 8864708  # use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+auto_order_item_oid = 136401110  # the auto_order_item_oid of the item within that auto order
+
+add_on_item = AutoOrderAddonItem(
+    item_id="Bone",
+    quantity=1,
+    next_x_orders=3,
+    free_shipping=False
+)
+
+add_ons_request = AutoOrderAddonItemsUpdateRequest(
+    add_on_items=[add_on_item]
+)
+
+api_response = auto_order_api.update_auto_order_item_add_ons(auto_order_oid, auto_order_item_oid, add_ons_request, expand=expand)
+updated_auto_order = api_response.auto_order
+print(updated_auto_order)
 ```
 
 
@@ -1526,8 +1615,37 @@ Update the frequency of an existing auto order item.  Set fire_flow_trigger to t
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
+```python
+# updateAutoOrderItemFrequency changes the rebill frequency of a single auto order item.
+#
+# frequency: the same values accepted by updateAutoOrder.  Use "Every..." with arbitrary_schedule_days
+#            for a custom number of days (for example every 60 days).
+# fire_flow_trigger: true fires the auto order frequency change flow trigger (StoreFront Communications),
+#            which can send the customer a frequency change email.  It only fires if the frequency changed.
+#
+# The item's auto order schedule must repeat forever (the last step is an item step with no repeat count).
+# Otherwise a 400 is returned.  Sending the current frequency is a no-op and fires nothing.
 
-(No example for this operation).
+from ultracart.apis import AutoOrderApi
+from ultracart.models import AutoOrderItemFrequencyUpdateRequest
+from samples import api_client
+
+auto_order_api = AutoOrderApi(api_client())
+
+expand = "items"  # see https://www.ultracart.com/api/#resource_auto_order.html for list
+auto_order_oid = 8864708  # use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+auto_order_item_oid = 136401110  # the auto_order_item_oid of the item within that auto order
+
+frequency_request = AutoOrderItemFrequencyUpdateRequest(
+    frequency="Every...",
+    arbitrary_schedule_days=60,
+    fire_flow_trigger=True
+)
+
+api_response = auto_order_api.update_auto_order_item_frequency(auto_order_oid, auto_order_item_oid, frequency_request, expand=expand)
+updated_auto_order = api_response.auto_order
+print(updated_auto_order)
+```
 
 
 
@@ -1580,7 +1698,32 @@ Update an auto order item properties.  Returns the auto order based upon expansi
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
+# updateAutoOrderItemProperties updates the properties (name/value pairs) on a single item of an auto order.
+# Item properties are custom data kept with the auto order item, for example a reference from an
+# external system.  Returns the updated auto order, populated according to the expansion requested.
+#
+# This changes the auto order.  The SDK docs do not say whether properties left out of the request are kept,
+# so review the item's current properties with getAutoOrder first and send the complete list you want.
 
+from ultracart.apis import AutoOrderApi
+from ultracart.models import AutoOrderPropertiesUpdateRequest, AutoOrderProperty
+from samples import api_client
+
+auto_order_api = AutoOrderApi(api_client())
+
+expand = "items"  # see https://www.ultracart.com/api/#resource_auto_order.html for list
+auto_order_oid = 8864708  # use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+auto_order_item_oid = 136401110  # the auto_order_item_oid of the item within that auto order
+
+properties_request = AutoOrderPropertiesUpdateRequest(
+    properties=[
+        AutoOrderProperty(name="engraving", value="Happy Birthday")
+    ]
+)
+
+api_response = auto_order_api.update_auto_order_item_properties(auto_order_oid, auto_order_item_oid, properties_request, expand=expand)
+updated_auto_order = api_response.auto_order
+print(updated_auto_order)
 ```
 
 
@@ -1633,8 +1776,53 @@ Updates the credit card on the original order behind an auto order, along with a
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
+```python
+# updateAutoOrderPayment updates the credit card on the original order behind an auto order, along with any
+# rebills sitting in accounts receivable, and reactivates the auto order.
+#
+# Card data is accepted as hosted field tokens only.  Raw card numbers and card verification numbers are rejected.
+# Create the tokens with UltraCart Hosted Fields in the customer's browser.  Tokens are valid for two hours.
+#
+#   card_number_token: hosted field token for the credit card number
+#   card_verification_number_token: hosted field token for the CVV.  Required when the order has a vaulted
+#                                   card that must be re-vaulted.
+#   card_expiration_month: 1-12
+#   card_expiration_year: four digit year
+#   card_type: optional.  When the hosted field token carries the card type, the token wins.
+#   attempt_rebill: true to also attempt the rebill immediately.  Defaults to false.
+#
+# WARNING: this changes payment data, and with attempt_rebill=true it also charges the customer.
+# The rebill attempt runs synchronously and may take some time while the gateway is contacted.
+# A declined card is NOT an API error.  Check rebill_attempted, rebill_success, rebill_order_id and
+# failure_reason on the response.
 
-(No example for this operation).
+from ultracart.apis import AutoOrderApi
+from ultracart.models import AutoOrderPaymentUpdateRequest
+from samples import api_client
+
+auto_order_api = AutoOrderApi(api_client())
+
+expand = "items"  # see https://www.ultracart.com/api/#resource_auto_order.html for list
+auto_order_oid = 8864708  # use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+
+payment_request = AutoOrderPaymentUpdateRequest(
+    card_number_token="replace_with_hosted_fields_card_number_token",
+    card_verification_number_token="replace_with_hosted_fields_cvv_token",
+    card_expiration_month=12,
+    card_expiration_year=2030,
+    card_type="VISA",
+    attempt_rebill=False
+)
+
+api_response = auto_order_api.update_auto_order_payment(auto_order_oid, payment_request, expand=expand)
+
+print("Rebill attempted: " + str(api_response.rebill_attempted))
+if api_response.rebill_attempted:
+    print("Rebill success: " + str(api_response.rebill_success))
+    print("Rebill order id: " + str(api_response.rebill_order_id))
+    print("Failure reason: " + str(api_response.failure_reason))
+print(api_response.auto_order)
+```
 
 
 
@@ -1686,7 +1874,31 @@ Update an auto order properties.  Returns the auto order based upon expansion
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
+# updateAutoOrderProperties updates the properties (name/value pairs) on an auto order.
+# Auto order properties are custom data kept with the auto order, for example a reference from an
+# external system.  Returns the updated auto order, populated according to the expansion requested.
+#
+# This changes the auto order.  The SDK docs do not say whether properties left out of the request are kept,
+# so review the current properties with getAutoOrder first and send the complete list you want.
 
+from ultracart.apis import AutoOrderApi
+from ultracart.models import AutoOrderPropertiesUpdateRequest, AutoOrderProperty
+from samples import api_client
+
+auto_order_api = AutoOrderApi(api_client())
+
+expand = "properties"  # see https://www.ultracart.com/api/#resource_auto_order.html for list
+auto_order_oid = 8864708  # use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+
+properties_request = AutoOrderPropertiesUpdateRequest(
+    properties=[
+        AutoOrderProperty(name="crm_customer_id", value="CRM-10001")
+    ]
+)
+
+api_response = auto_order_api.update_auto_order_properties(auto_order_oid, properties_request, expand=expand)
+updated_auto_order = api_response.auto_order
+print(updated_auto_order)
 ```
 
 

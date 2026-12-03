@@ -200,7 +200,7 @@ Delete a custom report on the UltraCart account.
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -353,7 +353,7 @@ Execute a custom report on the UltraCart account.
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -652,7 +652,7 @@ Retrieve a custom report
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -703,7 +703,7 @@ Retrieve a custom report account configuration
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -801,7 +801,7 @@ Retrieve a custom reports
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -1051,7 +1051,7 @@ Retrieve a list of reports available
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -1200,7 +1200,7 @@ Create a new custom report on the UltraCart account.
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -1405,7 +1405,7 @@ Update a custom report on the UltraCart account.
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -1457,7 +1457,7 @@ Update custom report account config.
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 

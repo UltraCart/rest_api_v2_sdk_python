@@ -177,6 +177,7 @@ class ConversationPbxQueue(ModelNormal):
             'no_agent_available_say_voice': (str,),  # noqa: E501
             'play_audio_uuid': (str,),  # noqa: E501
             'record_call': (bool,),  # noqa: E501
+            'ring_all_available_agents': (bool,),  # noqa: E501
             'say': (str,),  # noqa: E501
             'say_voice': (str,),  # noqa: E501
             'twilio_taskrouter_workflow_sid': (str,),  # noqa: E501
@@ -226,6 +227,7 @@ class ConversationPbxQueue(ModelNormal):
         'no_agent_available_say_voice': 'no_agent_available_say_voice',  # noqa: E501
         'play_audio_uuid': 'play_audio_uuid',  # noqa: E501
         'record_call': 'record_call',  # noqa: E501
+        'ring_all_available_agents': 'ring_all_available_agents',  # noqa: E501
         'say': 'say',  # noqa: E501
         'say_voice': 'say_voice',  # noqa: E501
         'twilio_taskrouter_workflow_sid': 'twilio_taskrouter_workflow_sid',  # noqa: E501
@@ -310,6 +312,7 @@ class ConversationPbxQueue(ModelNormal):
             no_agent_available_say_voice (str): The type of voice used to say text when no agent is available. [optional]  # noqa: E501
             play_audio_uuid (str): Audio played when customer enters a queue. [optional]  # noqa: E501
             record_call (bool): If true, any calls in this queue are recorded. [optional]  # noqa: E501
+            ring_all_available_agents (bool): If true, a call to this queue rings every available agent at the same time and the first to answer gets it. If false, agents are offered the call one at a time, longest idle first. Not allowed on a queue with an AI agent.. [optional]  # noqa: E501
             say (str): Say text when a customer enters queue. [optional]  # noqa: E501
             say_voice (str): The type of voice to use when say text is spoken. [optional]  # noqa: E501
             twilio_taskrouter_workflow_sid (str): Twilio taskrouter workflow sid. [optional]  # noqa: E501
@@ -436,6 +439,7 @@ class ConversationPbxQueue(ModelNormal):
             no_agent_available_say_voice (str): The type of voice used to say text when no agent is available. [optional]  # noqa: E501
             play_audio_uuid (str): Audio played when customer enters a queue. [optional]  # noqa: E501
             record_call (bool): If true, any calls in this queue are recorded. [optional]  # noqa: E501
+            ring_all_available_agents (bool): If true, a call to this queue rings every available agent at the same time and the first to answer gets it. If false, agents are offered the call one at a time, longest idle first. Not allowed on a queue with an AI agent.. [optional]  # noqa: E501
             say (str): Say text when a customer enters queue. [optional]  # noqa: E501
             say_voice (str): The type of voice to use when say text is spoken. [optional]  # noqa: E501
             twilio_taskrouter_workflow_sid (str): Twilio taskrouter workflow sid. [optional]  # noqa: E501

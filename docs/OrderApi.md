@@ -64,7 +64,7 @@ Adjusts an order total.  Adjusts individual items appropriately and considers ta
 
 ```python
 """
-OrderApi.adjustOrderTotal() takes a desired order total and performs goal-seeking to adjust all items and taxes
+OrderApi.adjust_order_total() takes a desired order total and performs goal-seeking to adjust all items and taxes
 appropriately.  This method was created for merchants dealing with Medicare and Medicaid.  When selling their
 medical devices, they would often run into limits approved by Medicare.  As such, they needed to adjust the
 order total to match the approved amount.  This is a convenience method to adjust individual items and their
@@ -254,7 +254,7 @@ Assigns an order to an affiliate.
 
 ```python
 """
-OrderApi.assignToAffiliate() will assign an affiliate and (optionally) affiliate sub_id to an order.
+OrderApi.assign_to_affiliate() will assign an affiliate and (optionally) affiliate sub_id to an order.
 You may do this manually in the backend here:
 At https://secure.ultracart.com/merchant/orderprocessing/util/reviewOrdersLoad.do
 click on a single order, then from the left menu, choose Tools -> Assign to Affiliate
@@ -430,7 +430,7 @@ Cancel an order on the UltraCart account.  If the success flag is false, then co
 
 ```python
 """
-OrderApi.cancelOrder() cancels an order by rejecting it.
+OrderApi.cancel_order() cancels an order by rejecting it.
 
 Restrictions:
 1) Cannot cancel completed orders
@@ -632,7 +632,7 @@ Delete an order on the UltraCart account.
 
 ```python
 """
-OrderApi.deleteOrder() deletes an order. While rejecting orders is often preferred for audit trails,
+OrderApi.delete_order() deletes an order. While rejecting orders is often preferred for audit trails,
 deleting test orders can help maintain a tidy order history.
 """
 
@@ -1177,8 +1177,35 @@ For the calling merchant's Accounts Receivable orders, returns a value -> docume
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
+```python
+from ultracart.apis import OrderApi
+from samples import api_client
 
-(No example for this operation).
+# get_accounts_receivable_detail_value_histogram looks at the merchant's orders in the Accounts Receivable stage
+# and counts how many times each value of one payment transaction detail appears.  For example, the detail
+# "ucTransactionType" might produce {"Sale": 12, "Auth": 3}.
+#
+# This is primarily an internal API call.  It drives the autocomplete on the detail value input of the
+# Accounts Receivable filter screen.  It is doubtful you would ever need to use it.
+#
+# Parameters:
+#   detail   (required) the name of a payment transaction detail, as found in order.payment.transactions[].details[].name
+#   gateway  (optional) limit the histogram to transactions on this gateway.  Valid gateway and detail names are
+#            returned by get_accounts_receivable_gateway_detail_names.
+#
+# Caveats:
+#   - Read only.  Requires the order_read scope.
+#   - The SDK does not define a response model for this call, so the method returns None.  A successful call
+#     (no ApiException) is all the SDK reports back.
+
+order_api = OrderApi(api_client())
+
+detail = 'ucTransactionType'
+
+# To limit the histogram to one gateway, add gateway='<gateway name>'
+order_api.get_accounts_receivable_detail_value_histogram(detail)
+print(f"Histogram for transaction detail '{detail}' retrieved successfully.")
+```
 
 
 
@@ -1227,8 +1254,28 @@ For the calling merchant's Accounts Receivable orders, returns the distinct paym
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
+```python
+from ultracart.apis import OrderApi
+from samples import api_client
 
-(No example for this operation).
+# get_accounts_receivable_gateway_detail_names looks at the merchant's orders in the Accounts Receivable stage
+# and returns each payment gateway name found on their transactions, paired with the transaction detail names
+# seen on that gateway.
+#
+# This is primarily an internal API call.  It drives the cascading gateway / detail name pickers on the
+# Accounts Receivable filter screen.  The names it returns are the valid inputs for
+# get_accounts_receivable_detail_value_histogram.  It is doubtful you would ever need to use it.
+#
+# Caveats:
+#   - Read only.  No parameters.  Requires the order_read scope.
+#   - The SDK does not define a response model for this call, so the method returns None.  A successful call
+#     (no ApiException) is all the SDK reports back.
+
+order_api = OrderApi(api_client())
+
+order_api.get_accounts_receivable_gateway_detail_names()
+print("Accounts receivable gateway / detail names retrieved successfully.")
+```
 
 
 
@@ -1924,7 +1971,41 @@ Creates a new cart using cloned information from the order, but with a specific 
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
+from ultracart.apis import OrderApi
+from ultracart.models import CartItem, OrderUpsellCartRequest
+from samples import api_client
 
+# get_order_upsell_cart creates a new shopping cart using cloned information from an existing order, but with
+# the items and coupons you specify.  Use it to build a post-purchase upsell offer for a customer.
+#
+# Parameters:
+#   order_id             (required) the order to clone the cart information from
+#   upsell_cart_request  (required) the cart contents:
+#       items          the items (item_id and quantity) to put in the new cart
+#       coupon_codes   coupons to apply to the new cart
+#       checkout_url   (optional) a checkout URL to return the customer to
+#   expand               (optional) the expansion to apply to the returned object.  See https://www.ultracart.com/api/
+#
+# Caveats:
+#   - Despite the "get" in the name, this is a PUT that creates a new cart every time it is called.
+#   - Requires the order_read scope.
+
+order_api = OrderApi(api_client())
+
+order_id = 'DEMO-0009106442'
+
+upsell_cart_request = OrderUpsellCartRequest(
+    items=[CartItem(item_id='SHIRT', quantity=1.0)],
+    coupon_codes=['10POFF'])
+
+api_response = order_api.get_order_upsell_cart(order_id, upsell_cart_request)
+
+if api_response.get('error'):
+    print(api_response.error.developer_message)
+    print(api_response.error.user_message)
+    exit()
+
+print(api_response)
 ```
 
 
@@ -2618,7 +2699,42 @@ This method adds items to an order in the hold stage and releases it
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
+from ultracart.apis import OrderApi
+from ultracart.models import OrderAddItemsAndReleaseRequest, OrderItem
+from samples import api_client
 
+# held_order_add_items_and_release adds items to an order that is in the Hold stage and then releases the order
+# from Hold so it continues on (normally to the Shipping Department).
+#
+# Parameters:
+#   order_id                       (required) an order currently in the Hold stage
+#   add_items_and_release_request  (required) items to add.  Each needs at least merchant_item_id and quantity.
+#   expand                         (optional) the expansion to apply to the returned order.  See https://www.ultracart.com/api/
+#
+# Caveats:
+#   - This changes the order.  The added items are FREE items, because payment has already been taken.
+#   - The order must be in the Hold stage.  Once released it is no longer held, so this only works once per order.
+#   - Requires the order_write scope.
+
+order_api = OrderApi(api_client())
+
+order_id = 'DEMO-0009105942'  # an order in the Hold stage
+expand = 'item'
+
+add_items_and_release_request = OrderAddItemsAndReleaseRequest(
+    items=[OrderItem(merchant_item_id='PDF', quantity=1.0)])
+
+api_response = order_api.held_order_add_items_and_release(order_id, add_items_and_release_request, expand=expand)
+
+if api_response.get('error'):
+    print(api_response.error.developer_message)
+    print(api_response.error.user_message)
+    exit()
+
+order = api_response.order
+print(f"{order.order_id} is now in stage: {order.current_stage}")
+for item in order.items:
+    print(f"  {item.item_index}: {item.merchant_item_id} x {item.quantity}")
 ```
 
 
@@ -2671,7 +2787,34 @@ This method releases an order from the hold stage
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
+from ultracart.apis import OrderApi
+from samples import api_client
 
+# held_order_release releases an order from the Hold stage so it continues on (normally to the Shipping Department).
+# To add free items to the order at the same time, see held_order_add_items_and_release.py.
+#
+# Parameters:
+#   order_id  (required) an order currently in the Hold stage
+#   expand    (optional) the expansion to apply to the returned order.  See https://www.ultracart.com/api/
+#
+# Caveats:
+#   - This changes the order stage.  Once released the order is no longer held, so this only works once per order.
+#   - Requires the order_write scope.
+
+order_api = OrderApi(api_client())
+
+order_id = 'DEMO-0009105942'  # an order in the Hold stage
+expand = 'summary'
+
+api_response = order_api.held_order_release(order_id, expand=expand)
+
+if api_response.get('error'):
+    print(api_response.error.developer_message)
+    print(api_response.error.user_message)
+    exit()
+
+order = api_response.order
+print(f"{order.order_id} is now in stage: {order.current_stage}")
 ```
 
 
@@ -2724,9 +2867,9 @@ Inserts a new order on the UltraCart account.  This is probably NOT the method y
 
 ```python
 """
- * Please do not use OrderApi.insertOrder()
+ * Please do not use OrderApi.insert_order()
  * This method was provided in the first release of our REST API.
- * It was replaced with our ChannelPartnerApi.importChannelPartnerOrder()
+ * It was replaced with our ChannelPartnerApi.import_channel_partner_order()
  *
  * Here are your options:
  * If you need to add regular orders that still require payment processing, use the CheckoutApi.
@@ -2881,7 +3024,7 @@ from samples import api_client
 # Enable error logging
 logging.basicConfig(level=logging.DEBUG)
 
-# OrderApi.processPayment() was designed to charge a customer for an order. It was created to work in tandem with
+# OrderApi.process_payment() was designed to charge a customer for an order. It was created to work in tandem with
 # duplicateOrder(), which does not accomplish payment on its own. The use-case for this method is to
 # duplicate a customer's order and then charge them for it. duplicateOrder() does not charge the customer again,
 # which is why processPayment() exists.
@@ -3137,8 +3280,50 @@ Replaces a single order item id with another merchant_item_id, leaving all other
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
+```python
+from ultracart.apis import OrderApi
+from ultracart.models import ReplaceOrderItemIdRequest
+from samples import api_client
 
-(No example for this operation).
+# replace_order_item_merchant_item_id swaps the item id on one order item for another merchant_item_id, leaving
+# every other attribute and property of that item unchanged.
+# It is a custom method created for a merchant who needed to correct item ids after shipping errors.
+# It is doubtful you will ever need this method.
+#
+# Parameters:
+#   order_id                       (required) the order to change
+#   replace_order_item_id_request  (required):
+#       order_id                       the same order id
+#       item_index                     which order item to change.  Must match order.items[].item_index
+#       merchant_item_id               the item id currently on that order item
+#       replacement_merchant_item_id   the item id to put in its place
+#   expand                         (optional) the expansion to apply to the returned order.  See https://www.ultracart.com/api/
+#
+# Caveats:
+#   - This changes the order.
+#   - Requires the order_write scope.
+
+order_api = OrderApi(api_client())
+
+order_id = 'DEMO-0009106442'
+expand = 'item'
+
+replace_request = ReplaceOrderItemIdRequest(
+    order_id=order_id,
+    item_index=1,
+    merchant_item_id='BONE',
+    replacement_merchant_item_id='SHIRT')
+
+api_response = order_api.replace_order_item_merchant_item_id(order_id, replace_request, expand=expand)
+
+if api_response.get('error'):
+    print(api_response.error.developer_message)
+    print(api_response.error.user_message)
+    exit()
+
+for item in api_response.order.items:
+    print(f"{item.item_index}: {item.merchant_item_id}")
+```
 
 
 
@@ -3219,7 +3404,7 @@ items = []
 item1 = OrderReplacementItem()
 item1.merchant_item_id = 'TSHIRT'
 item1.quantity = 1.0
-# $item1->setArbitraryUnitCost(9.99);  # Optional: Set cost if needed
+# item1.arbitrary_unit_cost = 9.99  # Optional: Set cost if needed
 items.append(item1)
 
 item2 = OrderReplacementItem()
@@ -3304,7 +3489,7 @@ from ultracart import ApiException
 from ultracart.apis import OrderApi
 from samples import api_client
 
-# OrderApi.resendReceipt() will resend (email) a receipt to a customer.
+# OrderApi.resend_receipt() will resend (email) a receipt to a customer.
 
 # Initialize the Order API with the API key
 order_api = OrderApi(api_client())
@@ -3385,7 +3570,7 @@ from ultracart import ApiException
 from ultracart.apis import OrderApi
 from samples import api_client
 
-# OrderApi.resendShipmentConfirmation() will resend (email) a shipment confirmation to a customer.
+# OrderApi.resend_shipment_confirmation() will resend (email) a shipment confirmation to a customer.
 
 # Initialize the Order API with the API key
 order_api = OrderApi(api_client())

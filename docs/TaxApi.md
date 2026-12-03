@@ -307,8 +307,9 @@ Retrieves the Anrok tax provider.
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
-
-(No example for this operation).
+```python
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
+```
 
 
 
@@ -354,8 +355,9 @@ Attempts to connect to Anrok and returns back the response, including the produc
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
-
-(No example for this operation).
+```python
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
+```
 
 
 
@@ -1133,8 +1135,9 @@ Update the Anrok tax provider.
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
-
-(No example for this operation).
+```python
+# Internal API - Please see the README.md in this directory for an explanation on why there are no samples here.
+```
 
 
 

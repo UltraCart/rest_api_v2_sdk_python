@@ -47,8 +47,32 @@ Removes every gated access code currently configured for the item.
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
+```python
+# Delete every gated access code configured for an item.
+#
+# This call changes data and cannot be undone: all of the item's codes are removed at once.
+# If you only want to remove some codes, use delete_gated_code() or replace_gated_codes() instead.
+#
+# merchant_item_oid is UltraCart's internal identifier for the item.  If you only know your item id,
+# call ItemApi.get_item_by_merchant_item_id() and read item.merchant_item_oid from the result.
 
-(No example for this operation).
+from ultracart.apis import ItemApi
+from ultracart.exceptions import ApiException
+from samples import api_client
+
+try:
+    item_api = ItemApi(api_client())
+
+    merchant_item_oid = 794919  # Baseball1 on the DEMO account
+
+    api_response = item_api.delete_all_gated_codes(merchant_item_oid)
+    print(api_response)
+
+except ApiException as e:
+    print('An ApiException occurred. Please review the following error:')
+    print(e)
+    exit(1)
+```
 
 
 
@@ -160,8 +184,35 @@ Delete a specific gated access code by its OID.
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
+```python
+# Delete a single gated access code from an item by its oid.
+#
+# This call changes data: the code is removed and customers can no longer use it at checkout.
+#
+# merchant_item_oid is UltraCart's internal identifier for the item.  If you only know your item id,
+# call ItemApi.get_item_by_merchant_item_id() and read item.merchant_item_oid from the result.
+#
+# merchant_item_gated_code_oid identifies the code.  Call ItemApi.get_gated_codes() to list the codes
+# for an item and read merchant_item_gated_code_oid from the one you want to remove.
 
-(No example for this operation).
+from ultracart.apis import ItemApi
+from ultracart.exceptions import ApiException
+from samples import api_client
+
+try:
+    item_api = ItemApi(api_client())
+
+    merchant_item_oid = 794919  # Baseball1 on the DEMO account
+    merchant_item_gated_code_oid = 6  # from get_gated_codes()
+
+    api_response = item_api.delete_gated_code(merchant_item_oid, merchant_item_gated_code_oid)
+    print(api_response)
+
+except ApiException as e:
+    print('An ApiException occurred. Please review the following error:')
+    print(e)
+    exit(1)
+```
 
 
 
@@ -349,8 +400,45 @@ Returns randomly generated codes using a profanity-safe charset (vowel-free, 0/1
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
+```python
+# Generate a batch of random gated access codes for an item.
+#
+# A gated item can only be purchased by a customer who enters a valid access code at checkout.
+# The codes use a profanity-safe character set (no vowels, no 0 or 1).
+#
+# IMPORTANT: the generated codes are NOT saved.  To commit them, pass them to replace_gated_codes()
+# (PUT, replaces the full list) or insert_gated_code() (POST, one code at a time).
+#
+# ItemGenerateGatedCodesRequest fields:
+#   count                     number of codes to generate (1-1000)
+#   length                    length of each code (8-32)
+#   additional_existing_codes optional list of codes to also dedupe against (for example, an unsaved draft)
+#
+# merchant_item_oid is UltraCart's internal identifier for the item.  If you only know your item id,
+# call ItemApi.get_item_by_merchant_item_id() and read item.merchant_item_oid from the result.
 
-(No example for this operation).
+from ultracart.apis import ItemApi
+from ultracart.models import ItemGenerateGatedCodesRequest
+from ultracart.exceptions import ApiException
+from samples import api_client
+
+try:
+    item_api = ItemApi(api_client())
+
+    merchant_item_oid = 794919  # Baseball1 on the DEMO account
+
+    generate_request = ItemGenerateGatedCodesRequest(count=10, length=12)
+
+    api_response = item_api.generate_gated_codes(merchant_item_oid, generate_request)
+
+    for gated_code in api_response.gated_codes:
+        print(gated_code.code)
+
+except ApiException as e:
+    print('An ApiException occurred. Please review the following error:')
+    print(e)
+    exit(1)
+```
 
 
 
@@ -662,8 +750,37 @@ Retrieve all unredeemed gated access codes configured for an item.
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
+```python
+# Retrieve all unredeemed gated access codes configured for an item.
+#
+# A gated item can only be purchased by a customer who enters a valid access code at checkout.
+# This call is read-only.
+#
+# merchant_item_oid is UltraCart's internal identifier for the item.  If you only know your item id,
+# call ItemApi.get_item_by_merchant_item_id() and read item.merchant_item_oid from the result.
+#
+# Each ItemGatedCode contains: code, created_dts, merchant_item_gated_code_oid, merchant_item_oid
 
-(No example for this operation).
+from ultracart.apis import ItemApi
+from ultracart.exceptions import ApiException
+from samples import api_client
+
+try:
+    item_api = ItemApi(api_client())
+
+    merchant_item_oid = 794919  # Baseball1 on the DEMO account
+
+    api_response = item_api.get_gated_codes(merchant_item_oid)
+    gated_codes = api_response.gated_codes
+
+    for gated_code in gated_codes:
+        print(gated_code)
+
+except ApiException as e:
+    print('An ApiException occurred. Please review the following error:')
+    print(e)
+    exit(1)
+```
 
 
 
@@ -1219,7 +1336,7 @@ trying to recreate the object from scratch.
 
 The merchant_item_oid is a unique identifier used by UltraCart. If you do not know your 
 item's oid, call ItemApi.get_item_by_merchant_item_id() to retrieve the item, and then 
-get its oid via $item.get_merchant_item_oid()
+get its oid via item.merchant_item_oid
 
 The review_oid is a unique identifier used by UltraCart. If you do not know a review's oid, 
 call ItemApi.get_reviews() to get all reviews where you can then grab the oid from an item.
@@ -1306,7 +1423,7 @@ from ultracart.apis import ItemApi
 Retrieves all user reviews for an item.
 
 The merchant_item_oid is a unique identifier used by UltraCart.  If you do not know your item's oid, call
-ItemApi.getItemByMerchantItemId() to retrieve the item, and then it's oid $item->getMerchantItemOid()
+ItemApi.get_item_by_merchant_item_id() to retrieve the item, and then it's oid item.merchant_item_oid
 """
 
 # Initialize the Item API
@@ -1558,8 +1675,38 @@ Insert a single gated access code; the server assigns the OID and created_dts.
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
+```python
+# Add a single gated access code to an item.
+#
+# A gated item can only be purchased by a customer who enters a valid access code at checkout.
+# The server assigns merchant_item_gated_code_oid and created_dts, so only the code itself is needed.
+# This call changes data: the new code is saved on the item immediately.
+#
+# merchant_item_oid is UltraCart's internal identifier for the item.  If you only know your item id,
+# call ItemApi.get_item_by_merchant_item_id() and read item.merchant_item_oid from the result.
+#
+# Need random codes?  See generate_gated_codes.py.
 
-(No example for this operation).
+from ultracart.apis import ItemApi
+from ultracart.models import ItemGatedCode
+from ultracart.exceptions import ApiException
+from samples import api_client
+
+try:
+    item_api = ItemApi(api_client())
+
+    merchant_item_oid = 794919  # Baseball1 on the DEMO account
+
+    gated_code = ItemGatedCode(code='SAMPLECODE123')
+
+    api_response = item_api.insert_gated_code(merchant_item_oid, gated_code)
+    print(api_response.gated_code)
+
+except ApiException as e:
+    print('An ApiException occurred. Please review the following error:')
+    print(e)
+    exit(1)
+```
 
 
 
@@ -1801,7 +1948,7 @@ Item Meta Description = "storefrontSEODescription"
 Item Meta Keywords = "storefrontSEOKeywords"
 
 The merchant_item_oid is a unique identifier used by UltraCart.  If you do not know your item's oid, call
-ItemApi.getItemByMerchantItemId() to retrieve the item, and then it's oid $item->getMerchantItemOid()
+ItemApi.get_item_by_merchant_item_id() to retrieve the item, and then it's oid item.merchant_item_oid
 
 Success will return back a status code of 204 (No Content)
 """
@@ -1870,8 +2017,46 @@ Existing codes not present in the request body are deleted. New codes are insert
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
+```python
+# Replace the full list of gated access codes for an item.
+#
+# A gated item can only be purchased by a customer who enters a valid access code at checkout.
+# This call changes data:
+#   - existing codes that are not in the request are DELETED
+#   - new codes are inserted
+#   - unchanged codes keep their merchant_item_gated_code_oid and created_dts
+#
+# To add codes without losing the current ones, call get_gated_codes() first and include those codes
+# in the request.  To create random codes, see generate_gated_codes.py.
+#
+# merchant_item_oid is UltraCart's internal identifier for the item.  If you only know your item id,
+# call ItemApi.get_item_by_merchant_item_id() and read item.merchant_item_oid from the result.
 
-(No example for this operation).
+from ultracart.apis import ItemApi
+from ultracart.models import ItemGatedCode, ItemGatedCodesRequest
+from ultracart.exceptions import ApiException
+from samples import api_client
+
+try:
+    item_api = ItemApi(api_client())
+
+    merchant_item_oid = 794919  # Baseball1 on the DEMO account
+
+    gated_codes_request = ItemGatedCodesRequest(gated_codes=[
+        ItemGatedCode(code='SAMPLECODE123'),
+        ItemGatedCode(code='SAMPLECODE456')
+    ])
+
+    api_response = item_api.replace_gated_codes(merchant_item_oid, gated_codes_request)
+
+    for gated_code in api_response.gated_codes:
+        print(gated_code)
+
+except ApiException as e:
+    print('An ApiException occurred. Please review the following error:')
+    print(e)
+    exit(1)
+```
 
 
 
@@ -2189,8 +2374,56 @@ Update an item review.
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
+```python
+from ultracart import ApiException
+from ultracart.apis import ItemApi
+from samples import api_client
 
-(No example for this operation).
+try:
+    # Predefined OIDs for merchant item and review
+    merchant_item_oid = 226937
+    review_oid = 206522
+
+    # Create Item API client
+    item_api = ItemApi(api_client())
+
+    # Get existing review
+    review = item_api.get_review(review_oid, merchant_item_oid).review
+
+    # Update review details
+    review.title = 'Best Product Ever!'
+    review.review = "I loved this product. I bought it for my wife and she was so happy she cried. blah blah blah"
+    review.reviewed_nickname = "Bob420"
+    review.featured = True
+
+    # Set rating names
+    review.rating_name1 = 'Durability'
+    review.rating_name2 = 'Price'
+    review.rating_name3 = 'Performance'
+    review.rating_name4 = 'Appearance'
+
+    # Set rating scores
+    review.rating_score1 = 4.5
+    review.rating_score2 = 3.5
+    review.rating_score3 = 2.5
+    review.rating_score4 = 1.5
+    review.overall = 5.0
+
+    # Additional review details
+    review.reviewer_location = "Southside Chicago"
+    review.status = 'approved'
+
+    # Update review
+    updated_review = item_api.update_review(review_oid, merchant_item_oid, review).review
+
+    # Print updated review details
+    print("Updated Review:", updated_review)
+
+except ApiException as e:
+    print('An ApiException occurred. Please review the following error:')
+    print(e)
+
+```
 
 
 

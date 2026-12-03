@@ -664,7 +664,7 @@ Create email sending domain for various providers
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
 ```
 
 
@@ -1625,8 +1625,9 @@ Enrolls a single real customer (by email) into the communication sequence.  A cu
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
-
-(No example for this operation).
+```python
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+```
 
 
 
@@ -2289,8 +2290,9 @@ Get email merchant specific editor values
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
-
-(No example for this operation).
+```python
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+```
 
 
 
@@ -2854,8 +2856,9 @@ Paginated, date-boundable journey of every flow/campaign step a customer moved t
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
-
-(No example for this operation).
+```python
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+```
 
 
 
@@ -3118,8 +3121,9 @@ Entry-hop resolver for the customer-journey screen (AP0). Returns the esp_custom
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
-
-(No example for this operation).
+```python
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+```
 
 
 
@@ -4391,8 +4395,9 @@ Get the review status of an email
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
-
-(No example for this operation).
+```python
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+```
 
 
 
@@ -4443,8 +4448,9 @@ Returns one entry per requested email, in the order requested, so a caller polli
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
-
-(No example for this operation).
+```python
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+```
 
 
 
@@ -4951,8 +4957,9 @@ Fetches and gunzips the full detail payload of one dispatch-log record (AP5 dril
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
-
-(No example for this operation).
+```python
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+```
 
 
 
@@ -5006,8 +5013,9 @@ Paginated per-step dispatch activity with 90-day depth (AP3/AP4). Rows are lean 
 * OAuth Authentication (ultraCartOauth):
 * Api Key Authentication (ultraCartSimpleApiKey):
 
-
-(No example for this operation).
+```python
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+```
 
 
 
@@ -9129,7 +9137,7 @@ Update email sending domain
 * Api Key Authentication (ultraCartSimpleApiKey):
 
 ```python
-
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
 ```
 
 

@@ -256,7 +256,7 @@ Success will return a status code 204 (No content)
 
 Possible Errors:
 Attempting to interact with a channel partner other than the one tied to your API Key:
-    "Invalid channel_partner_oid specified. Your REST API key may only interact with channel_partner_oid: 12345"
+    "Invalid channel_partner_oid specified. Your REST API key may only interact with channel_partner_oid: 18413"
 Supply a bad preference oid: "Invalid channel_partner_ship_to_preference_oid specified."
 """
 
@@ -771,7 +771,7 @@ apply return policies and add additional free items to EDI orders based on the E
 
 Possible Errors:
 Attempting to interact with a channel partner other than the one tied to your API Key:
-    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
 Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
 Supplying a bad channel partner shipto preference oid: "Invalid channel_partner_ship_to_preference_oid specified."
 """
@@ -850,7 +850,7 @@ apply return policies and add additional free items to EDI orders based on the E
 
 Possible Errors:
 Attempting to interact with a channel partner other than the one tied to your API Key:
-    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
 Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
 """
 
