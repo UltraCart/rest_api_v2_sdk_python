@@ -103,6 +103,7 @@ class ConversationVirtualAgentCapabilities(ModelNormal):
             'custom_collections': ([ConversationVirtualAgentCapabilityCustomCollection],),  # noqa: E501
             'delay_subscription': (bool,),  # noqa: E501
             'generate_coupon': (bool,),  # noqa: E501
+            'hold_imminent_rebill': (bool,),  # noqa: E501
             'lookup_order_information': (bool,),  # noqa: E501
             'lookup_subscription_information': (bool,),  # noqa: E501
             'open_support_ticket': (bool,),  # noqa: E501
@@ -130,6 +131,7 @@ class ConversationVirtualAgentCapabilities(ModelNormal):
         'custom_collections': 'custom_collections',  # noqa: E501
         'delay_subscription': 'delay_subscription',  # noqa: E501
         'generate_coupon': 'generate_coupon',  # noqa: E501
+        'hold_imminent_rebill': 'hold_imminent_rebill',  # noqa: E501
         'lookup_order_information': 'lookup_order_information',  # noqa: E501
         'lookup_subscription_information': 'lookup_subscription_information',  # noqa: E501
         'open_support_ticket': 'open_support_ticket',  # noqa: E501
@@ -192,6 +194,7 @@ class ConversationVirtualAgentCapabilities(ModelNormal):
             custom_collections ([ConversationVirtualAgentCapabilityCustomCollection]): Read only.  All of the merchant's custom collections, to populate the selection list for custom_collection_oids.  Changes here are ignored.. [optional]  # noqa: E501
             delay_subscription (bool): [optional]  # noqa: E501
             generate_coupon (bool): Permission flag to allow this Agent to generate coupons based upon the agent prompt instructions. [optional]  # noqa: E501
+            hold_imminent_rebill (bool): Permission flag to allow this Agent, when handling a Zoho Desk ticket that asks to cancel or skip, to hold subscription items that would rebill before staff have had one full business day with the ticket.. [optional]  # noqa: E501
             lookup_order_information (bool): [optional]  # noqa: E501
             lookup_subscription_information (bool): [optional]  # noqa: E501
             open_support_ticket (bool): [optional]  # noqa: E501
@@ -296,6 +299,7 @@ class ConversationVirtualAgentCapabilities(ModelNormal):
             custom_collections ([ConversationVirtualAgentCapabilityCustomCollection]): Read only.  All of the merchant's custom collections, to populate the selection list for custom_collection_oids.  Changes here are ignored.. [optional]  # noqa: E501
             delay_subscription (bool): [optional]  # noqa: E501
             generate_coupon (bool): Permission flag to allow this Agent to generate coupons based upon the agent prompt instructions. [optional]  # noqa: E501
+            hold_imminent_rebill (bool): Permission flag to allow this Agent, when handling a Zoho Desk ticket that asks to cancel or skip, to hold subscription items that would rebill before staff have had one full business day with the ticket.. [optional]  # noqa: E501
             lookup_order_information (bool): [optional]  # noqa: E501
             lookup_subscription_information (bool): [optional]  # noqa: E501
             open_support_ticket (bool): [optional]  # noqa: E501
