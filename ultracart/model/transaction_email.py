@@ -102,6 +102,11 @@ class TransactionEmail(ModelNormal):
             'options': ([TransactionEmailOption],),  # noqa: E501
             'path': (str,),  # noqa: E501
             'size': (str,),  # noqa: E501
+            'sms_content': (str,),  # noqa: E501
+            'sms_enabled': (bool,),  # noqa: E501
+            'sms_esp_twilio_uuid': (str,),  # noqa: E501
+            'sms_phone_number': (str,),  # noqa: E501
+            'sms_supported': (bool,),  # noqa: E501
             'store_front_fs_directory_oid': (int,),  # noqa: E501
             'store_front_fs_file_oid': (int,),  # noqa: E501
             'subject': (str,),  # noqa: E501
@@ -130,6 +135,11 @@ class TransactionEmail(ModelNormal):
         'options': 'options',  # noqa: E501
         'path': 'path',  # noqa: E501
         'size': 'size',  # noqa: E501
+        'sms_content': 'sms_content',  # noqa: E501
+        'sms_enabled': 'sms_enabled',  # noqa: E501
+        'sms_esp_twilio_uuid': 'sms_esp_twilio_uuid',  # noqa: E501
+        'sms_phone_number': 'sms_phone_number',  # noqa: E501
+        'sms_supported': 'sms_supported',  # noqa: E501
         'store_front_fs_directory_oid': 'store_front_fs_directory_oid',  # noqa: E501
         'store_front_fs_file_oid': 'store_front_fs_file_oid',  # noqa: E501
         'subject': 'subject',  # noqa: E501
@@ -193,6 +203,11 @@ class TransactionEmail(ModelNormal):
             options ([TransactionEmailOption]): Options that help govern how and when this template is used. [optional]  # noqa: E501
             path (str): directory path where template is stored in file system. [optional]  # noqa: E501
             size (str): Size of file in friendly description. [optional]  # noqa: E501
+            sms_content (str): SMS message body.  Supports the same handlebar variables as the email template.. [optional]  # noqa: E501
+            sms_enabled (bool): True if an SMS message should be sent for this notification.  Defaults to false.  If omitted on update, the SMS settings are left unchanged.. [optional]  # noqa: E501
+            sms_esp_twilio_uuid (str): The uuid of the Twilio account used to send the SMS message. [optional]  # noqa: E501
+            sms_phone_number (str): The Twilio phone number (E.164 format) the SMS message is sent from. [optional]  # noqa: E501
+            sms_supported (bool): True if this notification can send SMS messages. [optional]  # noqa: E501
             store_front_fs_directory_oid (int): Internal identifier used to store and retrieve template from filesystem. [optional]  # noqa: E501
             store_front_fs_file_oid (int): Internal identifier used to store and retrieve template from filesystem. [optional]  # noqa: E501
             subject (str): Subject. [optional]  # noqa: E501
@@ -298,6 +313,11 @@ class TransactionEmail(ModelNormal):
             options ([TransactionEmailOption]): Options that help govern how and when this template is used. [optional]  # noqa: E501
             path (str): directory path where template is stored in file system. [optional]  # noqa: E501
             size (str): Size of file in friendly description. [optional]  # noqa: E501
+            sms_content (str): SMS message body.  Supports the same handlebar variables as the email template.. [optional]  # noqa: E501
+            sms_enabled (bool): True if an SMS message should be sent for this notification.  Defaults to false.  If omitted on update, the SMS settings are left unchanged.. [optional]  # noqa: E501
+            sms_esp_twilio_uuid (str): The uuid of the Twilio account used to send the SMS message. [optional]  # noqa: E501
+            sms_phone_number (str): The Twilio phone number (E.164 format) the SMS message is sent from. [optional]  # noqa: E501
+            sms_supported (bool): True if this notification can send SMS messages. [optional]  # noqa: E501
             store_front_fs_directory_oid (int): Internal identifier used to store and retrieve template from filesystem. [optional]  # noqa: E501
             store_front_fs_file_oid (int): Internal identifier used to store and retrieve template from filesystem. [optional]  # noqa: E501
             subject (str): Subject. [optional]  # noqa: E501
