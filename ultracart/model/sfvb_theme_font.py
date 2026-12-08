@@ -60,6 +60,11 @@ class SfvbThemeFont(ModelNormal):
     """
 
     allowed_values = {
+        ('style',): {
+            'EMPTY': "",
+            'NORMAL': "normal",
+            'ITALIC': "italic",
+        },
     }
 
     validations = {
@@ -90,6 +95,7 @@ class SfvbThemeFont(ModelNormal):
         return {
             'families': ([SfvbThemeFontFamily],),  # noqa: E501
             'size': (str,),  # noqa: E501
+            'style': (str,),  # noqa: E501
             'weight': (str,),  # noqa: E501
         }
 
@@ -101,6 +107,7 @@ class SfvbThemeFont(ModelNormal):
     attribute_map = {
         'families': 'families',  # noqa: E501
         'size': 'size',  # noqa: E501
+        'style': 'style',  # noqa: E501
         'weight': 'weight',  # noqa: E501
     }
 
@@ -147,6 +154,7 @@ class SfvbThemeFont(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             families ([SfvbThemeFontFamily]): Ordered font stack.  The browser uses the first one it can load, so a generic family belongs last as the fallback.. [optional]  # noqa: E501
             size (str): Font size as a number without units, for example 16.  Empty means the theme decides.. [optional]  # noqa: E501
+            style (str): CSS font style, normal or italic.  Empty means the theme decides.  Applied wherever the slot's family and weight apply.. [optional]  # noqa: E501
             weight (str): CSS font weight, for example 400 or bold.  Empty means the theme decides.. [optional]  # noqa: E501
         """
 
@@ -235,6 +243,7 @@ class SfvbThemeFont(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             families ([SfvbThemeFontFamily]): Ordered font stack.  The browser uses the first one it can load, so a generic family belongs last as the fallback.. [optional]  # noqa: E501
             size (str): Font size as a number without units, for example 16.  Empty means the theme decides.. [optional]  # noqa: E501
+            style (str): CSS font style, normal or italic.  Empty means the theme decides.  Applied wherever the slot's family and weight apply.. [optional]  # noqa: E501
             weight (str): CSS font weight, for example 400 or bold.  Empty means the theme decides.. [optional]  # noqa: E501
         """
 
