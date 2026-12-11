@@ -217,6 +217,8 @@ class Customer(ModelNormal):
             'send_signup_notification': (bool,),  # noqa: E501
             'shipping': ([CustomerShipping],),  # noqa: E501
             'signup_dts': (str,),  # noqa: E501
+            'signup_storefront_host_name': (str,),  # noqa: E501
+            'signup_storefront_oid': (int,),  # noqa: E501
             'software_entitlements': ([CustomerSoftwareEntitlement],),  # noqa: E501
             'suppress_buysafe': (bool,),  # noqa: E501
             'tags': ([CustomerTag],),  # noqa: E501
@@ -292,6 +294,8 @@ class Customer(ModelNormal):
         'send_signup_notification': 'send_signup_notification',  # noqa: E501
         'shipping': 'shipping',  # noqa: E501
         'signup_dts': 'signup_dts',  # noqa: E501
+        'signup_storefront_host_name': 'signup_storefront_host_name',  # noqa: E501
+        'signup_storefront_oid': 'signup_storefront_oid',  # noqa: E501
         'software_entitlements': 'software_entitlements',  # noqa: E501
         'suppress_buysafe': 'suppress_buysafe',  # noqa: E501
         'tags': 'tags',  # noqa: E501
@@ -402,6 +406,8 @@ class Customer(ModelNormal):
             send_signup_notification (bool): Send signup notification, if true during customer creation, will send a notification.. [optional]  # noqa: E501
             shipping ([CustomerShipping]): Shipping addresses for this customer. [optional]  # noqa: E501
             signup_dts (str): Signup date. [optional]  # noqa: E501
+            signup_storefront_host_name (str): StoreFront host name the customer signed up through (wholesale signup). [optional]  # noqa: E501
+            signup_storefront_oid (int): StoreFront oid the customer signed up through (wholesale signup). [optional]  # noqa: E501
             software_entitlements ([CustomerSoftwareEntitlement]): Software entitlements owned by this customer. [optional]  # noqa: E501
             suppress_buysafe (bool): Suppress buySAFE (deprecated). [optional]  # noqa: E501
             tags ([CustomerTag]): Tags for this customer. [optional]  # noqa: E501
@@ -554,6 +560,8 @@ class Customer(ModelNormal):
             send_signup_notification (bool): Send signup notification, if true during customer creation, will send a notification.. [optional]  # noqa: E501
             shipping ([CustomerShipping]): Shipping addresses for this customer. [optional]  # noqa: E501
             signup_dts (str): Signup date. [optional]  # noqa: E501
+            signup_storefront_host_name (str): StoreFront host name the customer signed up through (wholesale signup). [optional]  # noqa: E501
+            signup_storefront_oid (int): StoreFront oid the customer signed up through (wholesale signup). [optional]  # noqa: E501
             software_entitlements ([CustomerSoftwareEntitlement]): Software entitlements owned by this customer. [optional]  # noqa: E501
             suppress_buysafe (bool): Suppress buySAFE (deprecated). [optional]  # noqa: E501
             tags ([CustomerTag]): Tags for this customer. [optional]  # noqa: E501
