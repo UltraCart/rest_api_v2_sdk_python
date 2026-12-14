@@ -88,6 +88,7 @@ class SfvbRedirectDeleteRowResult(ModelNormal):
                 and the value is attribute type.
         """
         return {
+            'exclude_from_sitemap': (bool,),  # noqa: E501
             'hash_sha256': (str,),  # noqa: E501
             'note': (str,),  # noqa: E501
             'redirect_id': (int,),  # noqa: E501
@@ -104,6 +105,7 @@ class SfvbRedirectDeleteRowResult(ModelNormal):
 
 
     attribute_map = {
+        'exclude_from_sitemap': 'exclude_from_sitemap',  # noqa: E501
         'hash_sha256': 'hash_sha256',  # noqa: E501
         'note': 'note',  # noqa: E501
         'redirect_id': 'redirect_id',  # noqa: E501
@@ -155,6 +157,7 @@ class SfvbRedirectDeleteRowResult(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            exclude_from_sitemap (bool): True when the rule's source is left out of the generated sitemap, for a backup.  Left out means false.. [optional]  # noqa: E501
             hash_sha256 (str): The rule's current hash.  Absent when not_found.. [optional]  # noqa: E501
             note (str): The rule's note.. [optional]  # noqa: E501
             redirect_id (int): The rule.. [optional]  # noqa: E501
@@ -248,6 +251,7 @@ class SfvbRedirectDeleteRowResult(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            exclude_from_sitemap (bool): True when the rule's source is left out of the generated sitemap, for a backup.  Left out means false.. [optional]  # noqa: E501
             hash_sha256 (str): The rule's current hash.  Absent when not_found.. [optional]  # noqa: E501
             note (str): The rule's note.. [optional]  # noqa: E501
             redirect_id (int): The rule.. [optional]  # noqa: E501
