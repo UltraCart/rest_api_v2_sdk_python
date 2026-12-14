@@ -60,10 +60,6 @@ class SfvbItemTranslationField(ModelNormal):
     """
 
     allowed_values = {
-        ('field',): {
-            'TITLE': "title",
-            'EXTENDED_DESCRIPTION': "extended_description",
-        },
     }
 
     validations = {
@@ -150,7 +146,7 @@ class SfvbItemTranslationField(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             english_text (str): The item's English text for the field, the source of every translation.. [optional]  # noqa: E501
-            field (str): title or extended_description.. [optional]  # noqa: E501
+            field (str): title, extended_description, or the word attribute, a colon and an attribute's name, for a text or HTML item attribute.  An attribute's translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N.. [optional]  # noqa: E501
             translations ([SfvbItemTranslation]): One entry per language, in the order of languages.. [optional]  # noqa: E501
         """
 
@@ -238,7 +234,7 @@ class SfvbItemTranslationField(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             english_text (str): The item's English text for the field, the source of every translation.. [optional]  # noqa: E501
-            field (str): title or extended_description.. [optional]  # noqa: E501
+            field (str): title, extended_description, or the word attribute, a colon and an attribute's name, for a text or HTML item attribute.  An attribute's translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N.. [optional]  # noqa: E501
             translations ([SfvbItemTranslation]): One entry per language, in the order of languages.. [optional]  # noqa: E501
         """
 

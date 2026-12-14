@@ -56,10 +56,6 @@ class SfvbItemTranslationWriteRequest(ModelNormal):
     """
 
     allowed_values = {
-        ('field',): {
-            'TITLE': "title",
-            'EXTENDED_DESCRIPTION': "extended_description",
-        },
     }
 
     validations = {
@@ -147,7 +143,7 @@ class SfvbItemTranslationWriteRequest(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            field (str): title or extended_description.. [optional]  # noqa: E501
+            field (str): title, extended_description, or the word attribute, a colon and an attribute's name, for a text or HTML item attribute.  An attribute's translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N.. [optional]  # noqa: E501
             language (str): The language code, such as CHI, or its two-letter code.  Must be enabled on the storefront.. [optional]  # noqa: E501
             merchant_item_id (str): The item by its merchant item id.. [optional]  # noqa: E501
             merchant_item_oid (int): The item.  Send this or merchant_item_id, not both.. [optional]  # noqa: E501
@@ -237,7 +233,7 @@ class SfvbItemTranslationWriteRequest(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            field (str): title or extended_description.. [optional]  # noqa: E501
+            field (str): title, extended_description, or the word attribute, a colon and an attribute's name, for a text or HTML item attribute.  An attribute's translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N.. [optional]  # noqa: E501
             language (str): The language code, such as CHI, or its two-letter code.  Must be enabled on the storefront.. [optional]  # noqa: E501
             merchant_item_id (str): The item by its merchant item id.. [optional]  # noqa: E501
             merchant_item_oid (int): The item.  Send this or merchant_item_id, not both.. [optional]  # noqa: E501

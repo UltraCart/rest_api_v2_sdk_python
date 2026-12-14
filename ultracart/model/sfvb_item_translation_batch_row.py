@@ -56,10 +56,6 @@ class SfvbItemTranslationBatchRow(ModelNormal):
     """
 
     allowed_values = {
-        ('field',): {
-            'TITLE': "title",
-            'EXTENDED_DESCRIPTION': "extended_description",
-        },
     }
 
     validations = {
@@ -150,7 +146,7 @@ class SfvbItemTranslationBatchRow(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             current_sha256 (str): The current_sha256 the dry run answered for this row.  Required to apply.. [optional]  # noqa: E501
-            field (str): title or extended_description.. [optional]  # noqa: E501
+            field (str): title, extended_description, or the word attribute, a colon and an attribute's name, for a text or HTML item attribute.  An attribute's translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N.. [optional]  # noqa: E501
             language (str): The language code.  To apply, send the code the dry run answered.. [optional]  # noqa: E501
             merchant_item_id (str): The item by its merchant item id, for a dry run.  Send this or merchant_item_oid, not both.. [optional]  # noqa: E501
             merchant_item_oid (int): The item.  Required to apply; the dry run answers it for a row that named merchant_item_id.. [optional]  # noqa: E501
@@ -241,7 +237,7 @@ class SfvbItemTranslationBatchRow(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             current_sha256 (str): The current_sha256 the dry run answered for this row.  Required to apply.. [optional]  # noqa: E501
-            field (str): title or extended_description.. [optional]  # noqa: E501
+            field (str): title, extended_description, or the word attribute, a colon and an attribute's name, for a text or HTML item attribute.  An attribute's translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N.. [optional]  # noqa: E501
             language (str): The language code.  To apply, send the code the dry run answered.. [optional]  # noqa: E501
             merchant_item_id (str): The item by its merchant item id, for a dry run.  Send this or merchant_item_oid, not both.. [optional]  # noqa: E501
             merchant_item_oid (int): The item.  Required to apply; the dry run answers it for a row that named merchant_item_id.. [optional]  # noqa: E501
