@@ -84,6 +84,7 @@ class SfvbStorefront(ModelNormal):
         return {
             'active_theme_oid': (int,),  # noqa: E501
             'host_name': (str,),  # noqa: E501
+            'locked': (bool,),  # noqa: E501
             'storefront_oid': (int,),  # noqa: E501
         }
 
@@ -95,6 +96,7 @@ class SfvbStorefront(ModelNormal):
     attribute_map = {
         'active_theme_oid': 'active_theme_oid',  # noqa: E501
         'host_name': 'host_name',  # noqa: E501
+        'locked': 'locked',  # noqa: E501
         'storefront_oid': 'storefront_oid',  # noqa: E501
     }
 
@@ -141,6 +143,7 @@ class SfvbStorefront(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             active_theme_oid (int): Oid of the theme currently serving live traffic.. [optional]  # noqa: E501
             host_name (str): Host name of the storefront.. [optional]  # noqa: E501
+            locked (bool): True when the storefront is locked, so the public sees the coming soon page.  Left out means false.  The merchant locks and unlocks it in the admin, on the StoreFront General tab.  The unlock password is never returned.. [optional]  # noqa: E501
             storefront_oid (int): StoreFront oid.. [optional]  # noqa: E501
         """
 
@@ -229,6 +232,7 @@ class SfvbStorefront(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             active_theme_oid (int): Oid of the theme currently serving live traffic.. [optional]  # noqa: E501
             host_name (str): Host name of the storefront.. [optional]  # noqa: E501
+            locked (bool): True when the storefront is locked, so the public sees the coming soon page.  Left out means false.  The merchant locks and unlocks it in the admin, on the StoreFront General tab.  The unlock password is never returned.. [optional]  # noqa: E501
             storefront_oid (int): StoreFront oid.. [optional]  # noqa: E501
         """
 

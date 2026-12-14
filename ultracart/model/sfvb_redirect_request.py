@@ -149,7 +149,7 @@ class SfvbRedirectRequest(ModelNormal):
             note (str): Why the rule exists, up to 500 characters.. [optional]  # noqa: E501
             over_live_page (bool): Allow a source that is a live, visible page or item, which the rule then hides.. [optional]  # noqa: E501
             source (str): The path to catch, starting with /.  End it with /* to catch everything below.. [optional]  # noqa: E501
-            status (str): Updates only.  301 turns an admin rule into a permanent redirect.  Leave empty to keep the rule's status.  New rules are always 301.. [optional]  # noqa: E501
+            status (str): 301 (permanent) or 302 (temporary).  On a create, left out means 301.  On an update, left out keeps the rule's status, and 301 or 302 switches it.  A rewrite can't be written here.. [optional]  # noqa: E501
             target (str): A path on the storefront, or a URL on one of its own hosts.. [optional]  # noqa: E501
         """
 
@@ -240,7 +240,7 @@ class SfvbRedirectRequest(ModelNormal):
             note (str): Why the rule exists, up to 500 characters.. [optional]  # noqa: E501
             over_live_page (bool): Allow a source that is a live, visible page or item, which the rule then hides.. [optional]  # noqa: E501
             source (str): The path to catch, starting with /.  End it with /* to catch everything below.. [optional]  # noqa: E501
-            status (str): Updates only.  301 turns an admin rule into a permanent redirect.  Leave empty to keep the rule's status.  New rules are always 301.. [optional]  # noqa: E501
+            status (str): 301 (permanent) or 302 (temporary).  On a create, left out means 301.  On an update, left out keeps the rule's status, and 301 or 302 switches it.  A rewrite can't be written here.. [optional]  # noqa: E501
             target (str): A path on the storefront, or a URL on one of its own hosts.. [optional]  # noqa: E501
         """
 

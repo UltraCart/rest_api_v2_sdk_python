@@ -85,6 +85,7 @@ class SfvbRedirectImportRow(ModelNormal):
             'exclude_from_sitemap': (bool,),  # noqa: E501
             'note': (str,),  # noqa: E501
             'source': (str,),  # noqa: E501
+            'status': (str,),  # noqa: E501
             'target': (str,),  # noqa: E501
         }
 
@@ -97,6 +98,7 @@ class SfvbRedirectImportRow(ModelNormal):
         'exclude_from_sitemap': 'exclude_from_sitemap',  # noqa: E501
         'note': 'note',  # noqa: E501
         'source': 'source',  # noqa: E501
+        'status': 'status',  # noqa: E501
         'target': 'target',  # noqa: E501
     }
 
@@ -144,6 +146,7 @@ class SfvbRedirectImportRow(ModelNormal):
             exclude_from_sitemap (bool): True to leave the rule's source out of the generated sitemap.  Left out means false, as in the admin.. [optional]  # noqa: E501
             note (str): Why the rule exists.. [optional]  # noqa: E501
             source (str): The path to catch.. [optional]  # noqa: E501
+            status (str): 301 (permanent) or 302 (temporary).  Left out means 301.. [optional]  # noqa: E501
             target (str): Where to send it.. [optional]  # noqa: E501
         """
 
@@ -233,6 +236,7 @@ class SfvbRedirectImportRow(ModelNormal):
             exclude_from_sitemap (bool): True to leave the rule's source out of the generated sitemap.  Left out means false, as in the admin.. [optional]  # noqa: E501
             note (str): Why the rule exists.. [optional]  # noqa: E501
             source (str): The path to catch.. [optional]  # noqa: E501
+            status (str): 301 (permanent) or 302 (temporary).  Left out means 301.. [optional]  # noqa: E501
             target (str): Where to send it.. [optional]  # noqa: E501
         """
 

@@ -11,7 +11,7 @@
 """
 
 
-__version__ = "4.1.268"
+__version__ = "4.1.269"
 
 # import ApiClient
 from ultracart.api_client import ApiClient
