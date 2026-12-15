@@ -86,6 +86,7 @@ class SfvbEmailRenderRequest(ModelNormal):
             'cjson': (str,),  # noqa: E501
             'customer_name': (str,),  # noqa: E501
             'order_id': (str,),  # noqa: E501
+            'sms_content': (str,),  # noqa: E501
         }
 
     @cached_property
@@ -98,6 +99,7 @@ class SfvbEmailRenderRequest(ModelNormal):
         'cjson': 'cjson',  # noqa: E501
         'customer_name': 'customer_name',  # noqa: E501
         'order_id': 'order_id',  # noqa: E501
+        'sms_content': 'sms_content',  # noqa: E501
     }
 
     read_only_vars = {
@@ -145,6 +147,7 @@ class SfvbEmailRenderRequest(ModelNormal):
             cjson (str): An unsaved draft to render in place of the saved content.  For a flow or campaign email, the email container.  For a transactional email, the body container (the theme file core/emails/<name>_body.cjson).. [optional]  # noqa: E501
             customer_name (str): The customer name a flow or campaign email greets.  Defaults to the signed in user.. [optional]  # noqa: E501
             order_id (str): A test order to render the email with.  Real orders are refused.  Without one, an order email renders with a made up order.. [optional]  # noqa: E501
+            sms_content (str): For a transactional email, a draft text message to render instead of the saved one.  Nothing is saved.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -234,6 +237,7 @@ class SfvbEmailRenderRequest(ModelNormal):
             cjson (str): An unsaved draft to render in place of the saved content.  For a flow or campaign email, the email container.  For a transactional email, the body container (the theme file core/emails/<name>_body.cjson).. [optional]  # noqa: E501
             customer_name (str): The customer name a flow or campaign email greets.  Defaults to the signed in user.. [optional]  # noqa: E501
             order_id (str): A test order to render the email with.  Real orders are refused.  Without one, an order email renders with a made up order.. [optional]  # noqa: E501
+            sms_content (str): For a transactional email, a draft text message to render instead of the saved one.  Nothing is saved.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

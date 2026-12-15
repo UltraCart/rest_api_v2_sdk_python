@@ -33,8 +33,10 @@ from ultracart.exceptions import ApiAttributeError
 def lazy_import():
     from ultracart.model.sfvb_transactional_delivery_option import SfvbTransactionalDeliveryOption
     from ultracart.model.sfvb_transactional_sender import SfvbTransactionalSender
+    from ultracart.model.sfvb_transactional_sms import SfvbTransactionalSms
     globals()['SfvbTransactionalDeliveryOption'] = SfvbTransactionalDeliveryOption
     globals()['SfvbTransactionalSender'] = SfvbTransactionalSender
+    globals()['SfvbTransactionalSms'] = SfvbTransactionalSms
 
 
 class SfvbTransactionalEmailDetail(ModelNormal):
@@ -96,6 +98,7 @@ class SfvbTransactionalEmailDetail(ModelNormal):
             'name': (str,),  # noqa: E501
             'sender': (SfvbTransactionalSender,),  # noqa: E501
             'sender_shared_with': ([str],),  # noqa: E501
+            'sms': (SfvbTransactionalSms,),  # noqa: E501
             'subject': (str,),  # noqa: E501
         }
 
@@ -111,6 +114,7 @@ class SfvbTransactionalEmailDetail(ModelNormal):
         'name': 'name',  # noqa: E501
         'sender': 'sender',  # noqa: E501
         'sender_shared_with': 'sender_shared_with',  # noqa: E501
+        'sms': 'sms',  # noqa: E501
         'subject': 'subject',  # noqa: E501
     }
 
@@ -157,10 +161,11 @@ class SfvbTransactionalEmailDetail(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             delivery_options ([SfvbTransactionalDeliveryOption]): Its delivery options.  Empty for an email that has none.. [optional]  # noqa: E501
             file_name (str): The HTML template file, such as receipt_html.vm.. [optional]  # noqa: E501
-            hash_sha256 (str): The hash of the subject, the options and the sender.  Send it as If-Match to change them.. [optional]  # noqa: E501
+            hash_sha256 (str): The hash of the subject, the options, the sender and the text message.  Send it as If-Match to change them.. [optional]  # noqa: E501
             name (str): The display name, such as Order - Receipt.. [optional]  # noqa: E501
             sender (SfvbTransactionalSender): [optional]  # noqa: E501
             sender_shared_with ([str]): Every storefront on this account that shares the sender, this one included.. [optional]  # noqa: E501
+            sms (SfvbTransactionalSms): [optional]  # noqa: E501
             subject (str): The subject line.. [optional]  # noqa: E501
         """
 
@@ -249,10 +254,11 @@ class SfvbTransactionalEmailDetail(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             delivery_options ([SfvbTransactionalDeliveryOption]): Its delivery options.  Empty for an email that has none.. [optional]  # noqa: E501
             file_name (str): The HTML template file, such as receipt_html.vm.. [optional]  # noqa: E501
-            hash_sha256 (str): The hash of the subject, the options and the sender.  Send it as If-Match to change them.. [optional]  # noqa: E501
+            hash_sha256 (str): The hash of the subject, the options, the sender and the text message.  Send it as If-Match to change them.. [optional]  # noqa: E501
             name (str): The display name, such as Order - Receipt.. [optional]  # noqa: E501
             sender (SfvbTransactionalSender): [optional]  # noqa: E501
             sender_shared_with ([str]): Every storefront on this account that shares the sender, this one included.. [optional]  # noqa: E501
+            sms (SfvbTransactionalSms): [optional]  # noqa: E501
             subject (str): The subject line.. [optional]  # noqa: E501
         """
 

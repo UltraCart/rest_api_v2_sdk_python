@@ -31,8 +31,10 @@ from ultracart.exceptions import ApiAttributeError
 
 
 def lazy_import():
+    from ultracart.model.sfvb_email_render_sms import SfvbEmailRenderSms
     from ultracart.model.sfvb_error_detail import SfvbErrorDetail
     from ultracart.model.sfvb_validation_response import SfvbValidationResponse
+    globals()['SfvbEmailRenderSms'] = SfvbEmailRenderSms
     globals()['SfvbErrorDetail'] = SfvbErrorDetail
     globals()['SfvbValidationResponse'] = SfvbValidationResponse
 
@@ -95,6 +97,7 @@ class SfvbEmailRenderResponse(ModelNormal):
             'order_id': (str,),  # noqa: E501
             'order_source': (str,),  # noqa: E501
             'preview_text': (str,),  # noqa: E501
+            'sms': (SfvbEmailRenderSms,),  # noqa: E501
             'subject': (str,),  # noqa: E501
             'text': (str,),  # noqa: E501
             'validation': (SfvbValidationResponse,),  # noqa: E501
@@ -112,6 +115,7 @@ class SfvbEmailRenderResponse(ModelNormal):
         'order_id': 'order_id',  # noqa: E501
         'order_source': 'order_source',  # noqa: E501
         'preview_text': 'preview_text',  # noqa: E501
+        'sms': 'sms',  # noqa: E501
         'subject': 'subject',  # noqa: E501
         'text': 'text',  # noqa: E501
         'validation': 'validation',  # noqa: E501
@@ -164,6 +168,7 @@ class SfvbEmailRenderResponse(ModelNormal):
             order_id (str): The order the email rendered with, when it used one.. [optional]  # noqa: E501
             order_source (str): Where that order came from.  test (the order given), dummy (made up) or none.. [optional]  # noqa: E501
             preview_text (str): The preview text an inbox shows after the subject, when the email has one.. [optional]  # noqa: E501
+            sms (SfvbEmailRenderSms): [optional]  # noqa: E501
             subject (str): The subject line.. [optional]  # noqa: E501
             text (str): The plain text body.. [optional]  # noqa: E501
             validation (SfvbValidationResponse): [optional]  # noqa: E501
@@ -258,6 +263,7 @@ class SfvbEmailRenderResponse(ModelNormal):
             order_id (str): The order the email rendered with, when it used one.. [optional]  # noqa: E501
             order_source (str): Where that order came from.  test (the order given), dummy (made up) or none.. [optional]  # noqa: E501
             preview_text (str): The preview text an inbox shows after the subject, when the email has one.. [optional]  # noqa: E501
+            sms (SfvbEmailRenderSms): [optional]  # noqa: E501
             subject (str): The subject line.. [optional]  # noqa: E501
             text (str): The plain text body.. [optional]  # noqa: E501
             validation (SfvbValidationResponse): [optional]  # noqa: E501

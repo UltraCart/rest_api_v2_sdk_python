@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **order_id** | **str** | The order the email rendered with, when it used one. | [optional] 
 **order_source** | **str** | Where that order came from.  test (the order given), dummy (made up) or none. | [optional] 
 **preview_text** | **str** | The preview text an inbox shows after the subject, when the email has one. | [optional] 
+**sms** | [**SfvbEmailRenderSms**](SfvbEmailRenderSms.md) |  | [optional] 
 **subject** | **str** | The subject line. | [optional] 
 **text** | **str** | The plain text body. | [optional] 
 **validation** | [**SfvbValidationResponse**](SfvbValidationResponse.md) |  | [optional] 

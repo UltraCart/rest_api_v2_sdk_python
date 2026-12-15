@@ -141,7 +141,7 @@ class SfvbTransactionalChange(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            field (str): subject, option, sending_domain_uuid, sending_user or sending_name.. [optional]  # noqa: E501
+            field (str): subject, option, sending_domain_uuid, sending_user, sending_name, sms_enabled, sms_phone_number or sms_content.. [optional]  # noqa: E501
             _from (str): The value before.. [optional]  # noqa: E501
             name (str): For an option, its name.. [optional]  # noqa: E501
             to (str): The value after.. [optional]  # noqa: E501
@@ -230,7 +230,7 @@ class SfvbTransactionalChange(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            field (str): subject, option, sending_domain_uuid, sending_user or sending_name.. [optional]  # noqa: E501
+            field (str): subject, option, sending_domain_uuid, sending_user, sending_name, sms_enabled, sms_phone_number or sms_content.. [optional]  # noqa: E501
             _from (str): The value before.. [optional]  # noqa: E501
             name (str): For an option, its name.. [optional]  # noqa: E501
             to (str): The value after.. [optional]  # noqa: E501

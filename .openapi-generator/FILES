@@ -1100,6 +1100,7 @@ docs/SfvbElementsResponse.md
 docs/SfvbEmail.md
 docs/SfvbEmailRenderRequest.md
 docs/SfvbEmailRenderResponse.md
+docs/SfvbEmailRenderSms.md
 docs/SfvbEmailReviewRequest.md
 docs/SfvbEmailUpdateRequest.md
 docs/SfvbErrorDetail.md
@@ -1401,6 +1402,7 @@ docs/SfvbTransactionalEmailResponse.md
 docs/SfvbTransactionalEmailUpdateRequest.md
 docs/SfvbTransactionalEmailsResponse.md
 docs/SfvbTransactionalSender.md
+docs/SfvbTransactionalSms.md
 docs/SfvbUpsellItemLogic.md
 docs/SfvbUpsellItemLogicItem.md
 docs/SfvbUpsellOffer.md
@@ -2638,6 +2640,7 @@ ultracart/model/sfvb_elements_response.py
 ultracart/model/sfvb_email.py
 ultracart/model/sfvb_email_render_request.py
 ultracart/model/sfvb_email_render_response.py
+ultracart/model/sfvb_email_render_sms.py
 ultracart/model/sfvb_email_review_request.py
 ultracart/model/sfvb_email_update_request.py
 ultracart/model/sfvb_error_detail.py
@@ -2939,6 +2942,7 @@ ultracart/model/sfvb_transactional_email_response.py
 ultracart/model/sfvb_transactional_email_update_request.py
 ultracart/model/sfvb_transactional_emails_response.py
 ultracart/model/sfvb_transactional_sender.py
+ultracart/model/sfvb_transactional_sms.py
 ultracart/model/sfvb_upsell_item_logic.py
 ultracart/model/sfvb_upsell_item_logic_item.py
 ultracart/model/sfvb_upsell_offer.py

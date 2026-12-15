@@ -93,6 +93,9 @@ class SfvbTransactionalEmailUpdateRequest(ModelNormal):
             'sending_domain_uuid': (str,),  # noqa: E501
             'sending_name': (str,),  # noqa: E501
             'sending_user': (str,),  # noqa: E501
+            'sms_content': (str,),  # noqa: E501
+            'sms_enabled': (bool,),  # noqa: E501
+            'sms_phone_number': (str,),  # noqa: E501
             'subject': (str,),  # noqa: E501
         }
 
@@ -107,6 +110,9 @@ class SfvbTransactionalEmailUpdateRequest(ModelNormal):
         'sending_domain_uuid': 'sending_domain_uuid',  # noqa: E501
         'sending_name': 'sending_name',  # noqa: E501
         'sending_user': 'sending_user',  # noqa: E501
+        'sms_content': 'sms_content',  # noqa: E501
+        'sms_enabled': 'sms_enabled',  # noqa: E501
+        'sms_phone_number': 'sms_phone_number',  # noqa: E501
         'subject': 'subject',  # noqa: E501
     }
 
@@ -156,6 +162,9 @@ class SfvbTransactionalEmailUpdateRequest(ModelNormal):
             sending_domain_uuid (str): A sending domain on this account.. [optional]  # noqa: E501
             sending_name (str): The from name.. [optional]  # noqa: E501
             sending_user (str): The part of the from address before the at sign.. [optional]  # noqa: E501
+            sms_content (str): The text message, using only this notification's tokens.. [optional]  # noqa: E501
+            sms_enabled (bool): True to send the text message, false to stop.  Turning it on with no number uses the storefront's SMS number, and with no message saves the stock one.. [optional]  # noqa: E501
+            sms_phone_number (str): A phone number (E.164) on the account's Twilio account to send the text from.. [optional]  # noqa: E501
             subject (str): The subject line, 1 to 150 characters.. [optional]  # noqa: E501
         """
 
@@ -247,6 +256,9 @@ class SfvbTransactionalEmailUpdateRequest(ModelNormal):
             sending_domain_uuid (str): A sending domain on this account.. [optional]  # noqa: E501
             sending_name (str): The from name.. [optional]  # noqa: E501
             sending_user (str): The part of the from address before the at sign.. [optional]  # noqa: E501
+            sms_content (str): The text message, using only this notification's tokens.. [optional]  # noqa: E501
+            sms_enabled (bool): True to send the text message, false to stop.  Turning it on with no number uses the storefront's SMS number, and with no message saves the stock one.. [optional]  # noqa: E501
+            sms_phone_number (str): A phone number (E.164) on the account's Twilio account to send the text from.. [optional]  # noqa: E501
             subject (str): The subject line, 1 to 150 characters.. [optional]  # noqa: E501
         """
 

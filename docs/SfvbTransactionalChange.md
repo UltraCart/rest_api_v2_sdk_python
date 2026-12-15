@@ -4,7 +4,7 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**field** | **str** | subject, option, sending_domain_uuid, sending_user or sending_name. | [optional] 
+**field** | **str** | subject, option, sending_domain_uuid, sending_user, sending_name, sms_enabled, sms_phone_number or sms_content. | [optional] 
 **_from** | **str** | The value before. | [optional] 
 **name** | **str** | For an option, its name. | [optional] 
 **to** | **str** | The value after. | [optional] 
