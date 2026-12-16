@@ -137,6 +137,7 @@ class SfvbApprovalCreateRequest(ModelNormal):
             'PAGE.MOVE': "page.move",
             'STOREFRONT_CACHE.FLUSH': "storefront_cache.flush",
             'CLI.LOCATION': "cli.location",
+            'CONTENT.TRANSLATION_BATCH': "content.translation_batch",
         },
     }
 
