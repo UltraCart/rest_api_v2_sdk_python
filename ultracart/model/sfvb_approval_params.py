@@ -99,6 +99,7 @@ class SfvbApprovalParams(ModelNormal):
             'item_count': (int,),  # noqa: E501
             'merchant_item_oid': (int,),  # noqa: E501
             'new_path': (str,),  # noqa: E501
+            'order_ids': ([str],),  # noqa: E501
             'pages_moved': (int,),  # noqa: E501
             'path': (str,),  # noqa: E501
             'redirect_old_url': (str,),  # noqa: E501
@@ -137,6 +138,7 @@ class SfvbApprovalParams(ModelNormal):
         'item_count': 'item_count',  # noqa: E501
         'merchant_item_oid': 'merchant_item_oid',  # noqa: E501
         'new_path': 'new_path',  # noqa: E501
+        'order_ids': 'order_ids',  # noqa: E501
         'pages_moved': 'pages_moved',  # noqa: E501
         'path': 'path',  # noqa: E501
         'redirect_old_url': 'redirect_old_url',  # noqa: E501
@@ -210,6 +212,7 @@ class SfvbApprovalParams(ModelNormal):
             item_count (int): For item.attribute_batch, how many items the batch would change when it was requested.  Set by the server.. [optional]  # noqa: E501
             merchant_item_oid (int): For item.pricing, the item whose pricing changes.. [optional]  # noqa: E501
             new_path (str): For page.move, where the page goes, exactly as the move will send it.  path is the page as it is now.. [optional]  # noqa: E501
+            order_ids ([str]): For order.pii_read, the orders whose customer details the AI agent may read, up to 25, all placed on the approval's storefront.  The approval covers any number of reads of them for one hour.. [optional]  # noqa: E501
             pages_moved (int): For page.move, how many pages move, the page itself included, when it was requested.  Set by the server.. [optional]  # noqa: E501
             path (str): The file path, for file.delete, file.put_script and file.put_template, or the page path for experiment.start of a page experiment.  Exactly as the gated call will send it.. [optional]  # noqa: E501
             redirect_old_url (str): For page.move, 301 when the move also redirects the old addresses, as the move will send it.  Left out or none for no redirect.. [optional]  # noqa: E501
@@ -325,6 +328,7 @@ class SfvbApprovalParams(ModelNormal):
             item_count (int): For item.attribute_batch, how many items the batch would change when it was requested.  Set by the server.. [optional]  # noqa: E501
             merchant_item_oid (int): For item.pricing, the item whose pricing changes.. [optional]  # noqa: E501
             new_path (str): For page.move, where the page goes, exactly as the move will send it.  path is the page as it is now.. [optional]  # noqa: E501
+            order_ids ([str]): For order.pii_read, the orders whose customer details the AI agent may read, up to 25, all placed on the approval's storefront.  The approval covers any number of reads of them for one hour.. [optional]  # noqa: E501
             pages_moved (int): For page.move, how many pages move, the page itself included, when it was requested.  Set by the server.. [optional]  # noqa: E501
             path (str): The file path, for file.delete, file.put_script and file.put_template, or the page path for experiment.start of a page experiment.  Exactly as the gated call will send it.. [optional]  # noqa: E501
             redirect_old_url (str): For page.move, 301 when the move also redirects the old addresses, as the move will send it.  Left out or none for no redirect.. [optional]  # noqa: E501

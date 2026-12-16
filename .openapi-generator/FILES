@@ -1249,6 +1249,12 @@ docs/SfvbNotFoundHit.md
 docs/SfvbNotFoundPage.md
 docs/SfvbNotFoundResponse.md
 docs/SfvbNotFoundSummary.md
+docs/SfvbOrderAnalyticsEvent.md
+docs/SfvbOrderIdentityCheck.md
+docs/SfvbOrderPageView.md
+docs/SfvbOrderPageViewHistoryResponse.md
+docs/SfvbOrderPageViewHistorySummary.md
+docs/SfvbOrderPageViewParam.md
 docs/SfvbPageAttribute.md
 docs/SfvbPageAttributeUpdate.md
 docs/SfvbPageAttributeUpdateRequest.md
@@ -2797,6 +2803,12 @@ ultracart/model/sfvb_not_found_hit.py
 ultracart/model/sfvb_not_found_page.py
 ultracart/model/sfvb_not_found_response.py
 ultracart/model/sfvb_not_found_summary.py
+ultracart/model/sfvb_order_analytics_event.py
+ultracart/model/sfvb_order_identity_check.py
+ultracart/model/sfvb_order_page_view.py
+ultracart/model/sfvb_order_page_view_history_response.py
+ultracart/model/sfvb_order_page_view_history_summary.py
+ultracart/model/sfvb_order_page_view_param.py
 ultracart/model/sfvb_page_attribute.py
 ultracart/model/sfvb_page_attribute_update.py
 ultracart/model/sfvb_page_attribute_update_request.py

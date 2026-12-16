@@ -138,6 +138,7 @@ class SfvbApprovalCreateRequest(ModelNormal):
             'STOREFRONT_CACHE.FLUSH': "storefront_cache.flush",
             'CLI.LOCATION': "cli.location",
             'CONTENT.TRANSLATION_BATCH': "content.translation_batch",
+            'ORDER.PII_READ': "order.pii_read",
         },
     }
 

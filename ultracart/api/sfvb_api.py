@@ -182,6 +182,7 @@ from ultracart.model.sfvb_not_found_entry_response import SfvbNotFoundEntryRespo
 from ultracart.model.sfvb_not_found_page import SfvbNotFoundPage
 from ultracart.model.sfvb_not_found_response import SfvbNotFoundResponse
 from ultracart.model.sfvb_not_found_summary import SfvbNotFoundSummary
+from ultracart.model.sfvb_order_page_view_history_response import SfvbOrderPageViewHistoryResponse
 from ultracart.model.sfvb_page_attribute_update_request import SfvbPageAttributeUpdateRequest
 from ultracart.model.sfvb_page_blog_posts_request import SfvbPageBlogPostsRequest
 from ultracart.model.sfvb_page_blog_posts_response import SfvbPageBlogPostsResponse
@@ -8390,6 +8391,64 @@ class SfvbApi(object):
                 },
                 'location_map': {
                     'storefront_oid': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_sfvb_order_page_view_history_endpoint = _Endpoint(
+            settings={
+                'response_type': (SfvbOrderPageViewHistoryResponse,),
+                'auth': [
+                    'ultraCartOauth',
+                    'ultraCartSimpleApiKey'
+                ],
+                'endpoint_path': '/sfvb/storefronts/{storefront_oid}/orders/{order_id}/page_view_history',
+                'operation_id': 'get_sfvb_order_page_view_history',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'storefront_oid',
+                    'order_id',
+                ],
+                'required': [
+                    'storefront_oid',
+                    'order_id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'storefront_oid':
+                        (int,),
+                    'order_id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'storefront_oid': 'storefront_oid',
+                    'order_id': 'order_id',
+                },
+                'location_map': {
+                    'storefront_oid': 'path',
+                    'order_id': 'path',
                 },
                 'collection_format_map': {
                 }
@@ -32205,6 +32264,93 @@ class SfvbApi(object):
         kwargs['storefront_oid'] = \
             storefront_oid
         return self.get_sfvb_not_found_summary_endpoint.call_with_http_info(**kwargs)
+
+    def get_sfvb_order_page_view_history(
+        self,
+        storefront_oid,
+        order_id,
+        **kwargs
+    ):
+        """Read an order's page view history and the analytics provider events of its session  # noqa: E501
+
+        The pages the shopper viewed before buying, in time order, with any upsell closer rows, and one entry per analytics provider event (platform and event id) with its browser pixel and server to server legs, status, response or skip reason, value, currency, items and identity checks.  The order must have been placed on this storefront, and the signed-in user needs the Review Order permission.  Provider events are complete only for sessions from December 1 2026.  Without customer details, page paths keep only marketing parameters, the referrer is its host and payloads are masked; identity_checks still say whether each provider received the order's own email and phone.  With an approved order.pii_read naming the order in the Approval-Id header, everything is returned exactly as recorded, including the customer's email; the approval covers any number of reads for one hour and each read is audited.   # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_sfvb_order_page_view_history(storefront_oid, order_id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            storefront_oid (int):
+            order_id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            _request_auths (list): set to override the auth_settings for an a single
+                request; this effectively ignores the authentication
+                in the spec for a single request.
+                Default is None
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            SfvbOrderPageViewHistoryResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['_request_auths'] = kwargs.get('_request_auths', None)
+        kwargs['storefront_oid'] = \
+            storefront_oid
+        kwargs['order_id'] = \
+            order_id
+        return self.get_sfvb_order_page_view_history_endpoint.call_with_http_info(**kwargs)
 
     def get_sfvb_page(
         self,
