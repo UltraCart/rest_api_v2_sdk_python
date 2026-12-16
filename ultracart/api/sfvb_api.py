@@ -8419,6 +8419,7 @@ class SfvbApi(object):
                 'all': [
                     'storefront_oid',
                     'order_id',
+                    'approval_id',
                 ],
                 'required': [
                     'storefront_oid',
@@ -8441,14 +8442,18 @@ class SfvbApi(object):
                         (int,),
                     'order_id':
                         (str,),
+                    'approval_id':
+                        (str,),
                 },
                 'attribute_map': {
                     'storefront_oid': 'storefront_oid',
                     'order_id': 'order_id',
+                    'approval_id': 'Approval-Id',
                 },
                 'location_map': {
                     'storefront_oid': 'path',
                     'order_id': 'path',
+                    'approval_id': 'header',
                 },
                 'collection_format_map': {
                 }
@@ -32285,6 +32290,7 @@ class SfvbApi(object):
             order_id (str):
 
         Keyword Args:
+            approval_id (str): The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals.. [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
