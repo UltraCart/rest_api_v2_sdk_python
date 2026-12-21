@@ -1335,6 +1335,7 @@ class SfvbApi(object):
                 'all': [
                     'storefront_oid',
                     'library_entry',
+                    'dry_run',
                 ],
                 'required': [
                     'storefront_oid',
@@ -1357,13 +1358,17 @@ class SfvbApi(object):
                         (int,),
                     'library_entry':
                         (SfvbLibraryEntryRequest,),
+                    'dry_run':
+                        (bool,),
                 },
                 'attribute_map': {
                     'storefront_oid': 'storefront_oid',
+                    'dry_run': 'dry_run',
                 },
                 'location_map': {
                     'storefront_oid': 'path',
                     'library_entry': 'body',
+                    'dry_run': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -11986,6 +11991,7 @@ class SfvbApi(object):
                 'all': [
                     'storefront_oid',
                     'page_create_request',
+                    'dry_run',
                 ],
                 'required': [
                     'storefront_oid',
@@ -12008,13 +12014,17 @@ class SfvbApi(object):
                         (int,),
                     'page_create_request':
                         (SfvbPageCreateRequest,),
+                    'dry_run':
+                        (bool,),
                 },
                 'attribute_map': {
                     'storefront_oid': 'storefront_oid',
+                    'dry_run': 'dry_run',
                 },
                 'location_map': {
                     'storefront_oid': 'path',
                     'page_create_request': 'body',
+                    'dry_run': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -17268,6 +17278,8 @@ class SfvbApi(object):
                     'search',
                     'page_number',
                     'results_per_page',
+                    'label',
+                    'external_key',
                 ],
                 'required': [
                     'storefront_oid',
@@ -17295,6 +17307,10 @@ class SfvbApi(object):
                         (int,),
                     'results_per_page':
                         (int,),
+                    'label':
+                        (str,),
+                    'external_key':
+                        (str,),
                 },
                 'attribute_map': {
                     'storefront_oid': 'storefront_oid',
@@ -17302,6 +17318,8 @@ class SfvbApi(object):
                     'search': 'search',
                     'page_number': 'page_number',
                     'results_per_page': 'results_per_page',
+                    'label': 'label',
+                    'external_key': 'external_key',
                 },
                 'location_map': {
                     'storefront_oid': 'path',
@@ -17309,6 +17327,8 @@ class SfvbApi(object):
                     'search': 'query',
                     'page_number': 'query',
                     'results_per_page': 'query',
+                    'label': 'query',
+                    'external_key': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -22011,7 +22031,7 @@ class SfvbApi(object):
     ):
         """Save a fragment to the library  # noqa: E501
 
-        Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create.   # noqa: E501
+        Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create.  dry_run runs every check and returns the entry that would be saved with a 200, without saving or copying anything.   # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -22023,6 +22043,7 @@ class SfvbApi(object):
             library_entry (SfvbLibraryEntryRequest): The entry
 
         Keyword Args:
+            dry_run (bool): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -37498,7 +37519,7 @@ class SfvbApi(object):
     ):
         """Create a page  # noqa: E501
 
-        Creates the page and its folder, the way the store admin's add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent's templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin.   # noqa: E501
+        Creates the page and its folder, the way the store admin's add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent's templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin.  dry_run runs every check and returns the page that would be created with a 200, without creating it.   # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -37510,6 +37531,7 @@ class SfvbApi(object):
             page_create_request (SfvbPageCreateRequest): The page to create
 
         Keyword Args:
+            dry_run (bool): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -44622,7 +44644,7 @@ class SfvbApi(object):
     ):
         """Search the element library  # noqa: E501
 
-        Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  Results follow the same rules as reading one entry, so others see published revisions only.   # noqa: E501
+        Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  label and external_key narrow to entries on your own merchant account carrying that label or key.  Results follow the same rules as reading one entry, so others see published revisions only.   # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -44637,6 +44659,8 @@ class SfvbApi(object):
             search (str): [optional]
             page_number (int): [optional]
             results_per_page (int): [optional]
+            label (str): Only entries with this label, ignoring case. [optional]
+            external_key (str): Only the entry with exactly this external key. [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

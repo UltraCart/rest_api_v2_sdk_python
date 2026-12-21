@@ -98,6 +98,7 @@ class SfvbPageResponse(ModelNormal):
             'blog_post_template': (str,),  # noqa: E501
             'catalog_group_oid': (int,),  # noqa: E501
             'description': (str,),  # noqa: E501
+            'dry_run': (bool,),  # noqa: E501
             'exclude_from_sitemap': (bool,),  # noqa: E501
             'group_template': (str,),  # noqa: E501
             'item_template': (str,),  # noqa: E501
@@ -126,6 +127,7 @@ class SfvbPageResponse(ModelNormal):
         'blog_post_template': 'blog_post_template',  # noqa: E501
         'catalog_group_oid': 'catalog_group_oid',  # noqa: E501
         'description': 'description',  # noqa: E501
+        'dry_run': 'dry_run',  # noqa: E501
         'exclude_from_sitemap': 'exclude_from_sitemap',  # noqa: E501
         'group_template': 'group_template',  # noqa: E501
         'item_template': 'item_template',  # noqa: E501
@@ -189,6 +191,7 @@ class SfvbPageResponse(ModelNormal):
             blog_post_template (str): Template that renders the blog posts under this page.  Omitted when not set.. [optional]  # noqa: E501
             catalog_group_oid (int): The page's id.  It stays the same when the page is moved or renamed, where the path and the page folder's id do not.  The page read accepts it in place of path.. [optional]  # noqa: E501
             description (str): The page description, the text a page template renders as the page's description.  Omitted when empty.. [optional]  # noqa: E501
+            dry_run (bool): True when this was a dry run of a page create.  Nothing was created and catalog_group_oid is 0.. [optional]  # noqa: E501
             exclude_from_sitemap (bool): True when the page is left out of the sitemap and marked noindex.. [optional]  # noqa: E501
             group_template (str): Template file that renders the page itself, a bare .vm name found anywhere in the active theme.. [optional]  # noqa: E501
             item_template (str): Template file that renders the item pages under this page.. [optional]  # noqa: E501
@@ -294,6 +297,7 @@ class SfvbPageResponse(ModelNormal):
             blog_post_template (str): Template that renders the blog posts under this page.  Omitted when not set.. [optional]  # noqa: E501
             catalog_group_oid (int): The page's id.  It stays the same when the page is moved or renamed, where the path and the page folder's id do not.  The page read accepts it in place of path.. [optional]  # noqa: E501
             description (str): The page description, the text a page template renders as the page's description.  Omitted when empty.. [optional]  # noqa: E501
+            dry_run (bool): True when this was a dry run of a page create.  Nothing was created and catalog_group_oid is 0.. [optional]  # noqa: E501
             exclude_from_sitemap (bool): True when the page is left out of the sitemap and marked noindex.. [optional]  # noqa: E501
             group_template (str): Template file that renders the page itself, a bare .vm name found anywhere in the active theme.. [optional]  # noqa: E501
             item_template (str): Template file that renders the item pages under this page.. [optional]  # noqa: E501

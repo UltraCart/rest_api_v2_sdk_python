@@ -103,7 +103,10 @@ class SfvbLibraryEntry(ModelNormal):
             'cjson': (str,),  # noqa: E501
             'content_manifest': (SfvbLibraryContentManifest,),  # noqa: E501
             'description': (str,),  # noqa: E501
+            'dry_run': (bool,),  # noqa: E501
+            'external_key': (str,),  # noqa: E501
             'hash_sha256': (str,),  # noqa: E501
+            'labels': ([str],),  # noqa: E501
             'last_modified_dts': (str,),  # noqa: E501
             'library_oid': (int,),  # noqa: E501
             'name': (str,),  # noqa: E501
@@ -136,7 +139,10 @@ class SfvbLibraryEntry(ModelNormal):
         'cjson': 'cjson',  # noqa: E501
         'content_manifest': 'content_manifest',  # noqa: E501
         'description': 'description',  # noqa: E501
+        'dry_run': 'dry_run',  # noqa: E501
+        'external_key': 'external_key',  # noqa: E501
         'hash_sha256': 'hash_sha256',  # noqa: E501
+        'labels': 'labels',  # noqa: E501
         'last_modified_dts': 'last_modified_dts',  # noqa: E501
         'library_oid': 'library_oid',  # noqa: E501
         'name': 'name',  # noqa: E501
@@ -204,7 +210,10 @@ class SfvbLibraryEntry(ModelNormal):
             cjson (str): The fragment's CJSON.  Omitted from search results to keep them terse; fetch a single entry to get it.. [optional]  # noqa: E501
             content_manifest (SfvbLibraryContentManifest): [optional]  # noqa: E501
             description (str): What this fragment is for.. [optional]  # noqa: E501
+            dry_run (bool): True when this was a dry run.  Nothing was saved and library_oid is 0.. [optional]  # noqa: E501
+            external_key (str): The owner's key for this entry in another system.  Present only for users on the owner's merchant account.. [optional]  # noqa: E501
             hash_sha256 (str): Hash of the draft's writable fields.  Send it back as If-Match to update, delete or publish.  Present only for the owner.. [optional]  # noqa: E501
+            labels ([str]): The owner's own labels.  Present only for users on the owner's merchant account.. [optional]  # noqa: E501
             last_modified_dts (str): When the draft was last saved, ISO 8601.. [optional]  # noqa: E501
             library_oid (int): Library entry oid.. [optional]  # noqa: E501
             name (str): Entry name.. [optional]  # noqa: E501
@@ -314,7 +323,10 @@ class SfvbLibraryEntry(ModelNormal):
             cjson (str): The fragment's CJSON.  Omitted from search results to keep them terse; fetch a single entry to get it.. [optional]  # noqa: E501
             content_manifest (SfvbLibraryContentManifest): [optional]  # noqa: E501
             description (str): What this fragment is for.. [optional]  # noqa: E501
+            dry_run (bool): True when this was a dry run.  Nothing was saved and library_oid is 0.. [optional]  # noqa: E501
+            external_key (str): The owner's key for this entry in another system.  Present only for users on the owner's merchant account.. [optional]  # noqa: E501
             hash_sha256 (str): Hash of the draft's writable fields.  Send it back as If-Match to update, delete or publish.  Present only for the owner.. [optional]  # noqa: E501
+            labels ([str]): The owner's own labels.  Present only for users on the owner's merchant account.. [optional]  # noqa: E501
             last_modified_dts (str): When the draft was last saved, ISO 8601.. [optional]  # noqa: E501
             library_oid (int): Library entry oid.. [optional]  # noqa: E501
             name (str): Entry name.. [optional]  # noqa: E501

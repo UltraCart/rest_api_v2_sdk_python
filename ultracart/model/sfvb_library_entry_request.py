@@ -94,6 +94,8 @@ class SfvbLibraryEntryRequest(ModelNormal):
         return {
             'cjson': (str,),  # noqa: E501
             'description': (str,),  # noqa: E501
+            'external_key': (str,),  # noqa: E501
+            'labels': ([str],),  # noqa: E501
             'name': (str,),  # noqa: E501
             'parameters': ([SfvbLibraryParameter],),  # noqa: E501
             'screenshot': (SfvbLibraryScreenshotRequest,),  # noqa: E501
@@ -109,6 +111,8 @@ class SfvbLibraryEntryRequest(ModelNormal):
     attribute_map = {
         'cjson': 'cjson',  # noqa: E501
         'description': 'description',  # noqa: E501
+        'external_key': 'external_key',  # noqa: E501
+        'labels': 'labels',  # noqa: E501
         'name': 'name',  # noqa: E501
         'parameters': 'parameters',  # noqa: E501
         'screenshot': 'screenshot',  # noqa: E501
@@ -159,6 +163,8 @@ class SfvbLibraryEntryRequest(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             cjson (str): The fragment, one widget and its children.  Not a whole container.. [optional]  # noqa: E501
             description (str): What the fragment is for, at most 1024 characters.. [optional]  # noqa: E501
+            external_key (str): Your own key for this entry in another system, such as a Figma component id.  At most 200 characters and unique among the entries you own.  Only your own account sees it.  On an update, leave this out to keep the stored key and send an empty string to clear it.. [optional]  # noqa: E501
+            labels ([str]): Your own labels, such as a project or funnel name.  At most 10, each at most 50 characters.  Only your own account sees them, and publishing never includes them.  On an update, leave this out to keep the stored labels and send an empty list to clear them.. [optional]  # noqa: E501
             name (str): Entry name, at most 100 characters.. [optional]  # noqa: E501
             parameters ([SfvbLibraryParameter]): Named values the fragment expects its installer to supply.. [optional]  # noqa: E501
             screenshot (SfvbLibraryScreenshotRequest): [optional]  # noqa: E501
@@ -251,6 +257,8 @@ class SfvbLibraryEntryRequest(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             cjson (str): The fragment, one widget and its children.  Not a whole container.. [optional]  # noqa: E501
             description (str): What the fragment is for, at most 1024 characters.. [optional]  # noqa: E501
+            external_key (str): Your own key for this entry in another system, such as a Figma component id.  At most 200 characters and unique among the entries you own.  Only your own account sees it.  On an update, leave this out to keep the stored key and send an empty string to clear it.. [optional]  # noqa: E501
+            labels ([str]): Your own labels, such as a project or funnel name.  At most 10, each at most 50 characters.  Only your own account sees them, and publishing never includes them.  On an update, leave this out to keep the stored labels and send an empty list to clear them.. [optional]  # noqa: E501
             name (str): Entry name, at most 100 characters.. [optional]  # noqa: E501
             parameters ([SfvbLibraryParameter]): Named values the fragment expects its installer to supply.. [optional]  # noqa: E501
             screenshot (SfvbLibraryScreenshotRequest): [optional]  # noqa: E501
