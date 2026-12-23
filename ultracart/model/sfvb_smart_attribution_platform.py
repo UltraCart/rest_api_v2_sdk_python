@@ -91,6 +91,7 @@ class SfvbSmartAttributionPlatform(ModelNormal):
             'originator_percent': (float,),  # noqa: E501
             'platform_type': (str,),  # noqa: E501
             'platform_type_override': (bool,),  # noqa: E501
+            'utm_sources': (str,),  # noqa: E501
         }
 
     @cached_property
@@ -108,6 +109,7 @@ class SfvbSmartAttributionPlatform(ModelNormal):
         'originator_percent': 'originator_percent',  # noqa: E501
         'platform_type': 'platform_type',  # noqa: E501
         'platform_type_override': 'platform_type_override',  # noqa: E501
+        'utm_sources': 'utm_sources',  # noqa: E501
     }
 
     read_only_vars = {
@@ -155,11 +157,12 @@ class SfvbSmartAttributionPlatform(ModelNormal):
             closer_percent (float): This platform's closer credit, 0 to 1.  Used only when platform_type_override is true.. [optional]  # noqa: E501
             fire_on_rebill (bool): True when the platform also reports auto order rebills.  On a write, when left out, true for paid and owned and false for the affiliate types.. [optional]  # noqa: E501
             integration_id (int): The integration's id, such as an affiliate network pixel's oid.  Null for a platform matched by name.  On a write it must be an id from platforms or available_platforms.. [optional]  # noqa: E501
-            integration_name (str): The platform, as Smart Attribution names it, up to 50 characters.. [optional]  # noqa: E501
+            integration_name (str): The platform, as Smart Attribution names it, up to 50 characters.  A name of your own, with no integration_id, makes a custom platform, credited through its utm_sources.. [optional]  # noqa: E501
             non_participant_percent (float): The credit this platform reports for an order it took no part in, 0 to 1.  0 when left out.. [optional]  # noqa: E501
             originator_percent (float): This platform's originator credit, 0 to 1.  Used only when platform_type_override is true.. [optional]  # noqa: E501
             platform_type (str): paid, owned, external affiliate, affiliate network pixel, or excluded.. [optional]  # noqa: E501
             platform_type_override (bool): True when this platform uses its own originator, assist and closer split instead of the global one.  On a write, when left out, true if all three of its percentages are sent.. [optional]  # noqa: E501
+            utm_sources (str): Comma separated utm_source values, or utm_source/utm_medium pairs, credited to this platform when nothing in recognized_sources matches the click.  Each part is 1 to 64 characters of a-z, 0-9 and . _ ~ + -; at most 50 entries on a platform and 200 on the storefront.  Not allowed on affiliate network pixel or excluded platforms.  On a write, left out keeps what is stored for the same platform; an empty string clears it.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -249,11 +252,12 @@ class SfvbSmartAttributionPlatform(ModelNormal):
             closer_percent (float): This platform's closer credit, 0 to 1.  Used only when platform_type_override is true.. [optional]  # noqa: E501
             fire_on_rebill (bool): True when the platform also reports auto order rebills.  On a write, when left out, true for paid and owned and false for the affiliate types.. [optional]  # noqa: E501
             integration_id (int): The integration's id, such as an affiliate network pixel's oid.  Null for a platform matched by name.  On a write it must be an id from platforms or available_platforms.. [optional]  # noqa: E501
-            integration_name (str): The platform, as Smart Attribution names it, up to 50 characters.. [optional]  # noqa: E501
+            integration_name (str): The platform, as Smart Attribution names it, up to 50 characters.  A name of your own, with no integration_id, makes a custom platform, credited through its utm_sources.. [optional]  # noqa: E501
             non_participant_percent (float): The credit this platform reports for an order it took no part in, 0 to 1.  0 when left out.. [optional]  # noqa: E501
             originator_percent (float): This platform's originator credit, 0 to 1.  Used only when platform_type_override is true.. [optional]  # noqa: E501
             platform_type (str): paid, owned, external affiliate, affiliate network pixel, or excluded.. [optional]  # noqa: E501
             platform_type_override (bool): True when this platform uses its own originator, assist and closer split instead of the global one.  On a write, when left out, true if all three of its percentages are sent.. [optional]  # noqa: E501
+            utm_sources (str): Comma separated utm_source values, or utm_source/utm_medium pairs, credited to this platform when nothing in recognized_sources matches the click.  Each part is 1 to 64 characters of a-z, 0-9 and . _ ~ + -; at most 50 entries on a platform and 200 on the storefront.  Not allowed on affiliate network pixel or excluded platforms.  On a write, left out keeps what is stored for the same platform; an empty string clears it.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

@@ -1345,6 +1345,7 @@ from ultracart.model.sfvb_sitemap_file import SfvbSitemapFile
 from ultracart.model.sfvb_sitemaps_response import SfvbSitemapsResponse
 from ultracart.model.sfvb_smart_attribution import SfvbSmartAttribution
 from ultracart.model.sfvb_smart_attribution_platform import SfvbSmartAttributionPlatform
+from ultracart.model.sfvb_smart_attribution_recognized_source import SfvbSmartAttributionRecognizedSource
 from ultracart.model.sfvb_smart_attribution_request import SfvbSmartAttributionRequest
 from ultracart.model.sfvb_step_counts import SfvbStepCounts
 from ultracart.model.sfvb_step_dispatch_log import SfvbStepDispatchLog

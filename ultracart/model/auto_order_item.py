@@ -249,7 +249,7 @@ class AutoOrderItem(ModelNormal):
             next_item_id (str): Calculated next item id. [optional]  # noqa: E501
             next_preshipment_notice_dts (str): The date/time of when the next pre-shipment notice should be sent. [optional]  # noqa: E501
             next_shipment_dts (str): Date/time that this item is scheduled to rebill. [optional]  # noqa: E501
-            no_order_after_dts (str): Date/time after which no additional rebills of this item should occur. [optional]  # noqa: E501
+            no_order_after_dts (str): Date/time after which no additional rebills of this item should occur.  A future value means the item is scheduled to end; a value now or in the past means it has ended (calculated_next_shipment_dts is then null).  On update this field is always written from the request, so send the current value back to keep it, or null to withdraw a scheduled cancellation (fires auto_order_item_reactivate).. [optional]  # noqa: E501
             number_of_rebills (int): The number of times this item has rebilled. [optional]  # noqa: E501
             options ([AutoOrderItemOption]): Options associated with this item. [optional]  # noqa: E501
             original_item_id (str): The original item id purchased.  This item controls scheduling.  If you wish to modify a schedule, for example, from monthly to yearly, change this item from your monthly item to your yearly item, and then change the next_shipment_dts to your desired date.. [optional]  # noqa: E501
@@ -260,7 +260,7 @@ class AutoOrderItem(ModelNormal):
             preshipment_notice_sent (bool): True if the preshipment notice associated with the next rebill has been sent. [optional]  # noqa: E501
             properties ([AutoOrderProperty]): Array of property objects. [optional]  # noqa: E501
             rebill_value (float): The value of the rebills of this item. [optional]  # noqa: E501
-            remaining_repeat_count (int): The number of rebills remaining before this item is complete. [optional]  # noqa: E501
+            remaining_repeat_count (int): Legacy field.  Rebills no longer stop when this reaches zero.  To end an item after a number of rebills, set no_order_after_dts to a time after the last rebill you want (see future_schedules).. [optional]  # noqa: E501
             simple_schedule (AutoOrderItemSimpleSchedule): [optional]  # noqa: E501
         """
 
@@ -366,7 +366,7 @@ class AutoOrderItem(ModelNormal):
             next_item_id (str): Calculated next item id. [optional]  # noqa: E501
             next_preshipment_notice_dts (str): The date/time of when the next pre-shipment notice should be sent. [optional]  # noqa: E501
             next_shipment_dts (str): Date/time that this item is scheduled to rebill. [optional]  # noqa: E501
-            no_order_after_dts (str): Date/time after which no additional rebills of this item should occur. [optional]  # noqa: E501
+            no_order_after_dts (str): Date/time after which no additional rebills of this item should occur.  A future value means the item is scheduled to end; a value now or in the past means it has ended (calculated_next_shipment_dts is then null).  On update this field is always written from the request, so send the current value back to keep it, or null to withdraw a scheduled cancellation (fires auto_order_item_reactivate).. [optional]  # noqa: E501
             number_of_rebills (int): The number of times this item has rebilled. [optional]  # noqa: E501
             options ([AutoOrderItemOption]): Options associated with this item. [optional]  # noqa: E501
             original_item_id (str): The original item id purchased.  This item controls scheduling.  If you wish to modify a schedule, for example, from monthly to yearly, change this item from your monthly item to your yearly item, and then change the next_shipment_dts to your desired date.. [optional]  # noqa: E501
@@ -377,7 +377,7 @@ class AutoOrderItem(ModelNormal):
             preshipment_notice_sent (bool): True if the preshipment notice associated with the next rebill has been sent. [optional]  # noqa: E501
             properties ([AutoOrderProperty]): Array of property objects. [optional]  # noqa: E501
             rebill_value (float): The value of the rebills of this item. [optional]  # noqa: E501
-            remaining_repeat_count (int): The number of rebills remaining before this item is complete. [optional]  # noqa: E501
+            remaining_repeat_count (int): Legacy field.  Rebills no longer stop when this reaches zero.  To end an item after a number of rebills, set no_order_after_dts to a time after the last rebill you want (see future_schedules).. [optional]  # noqa: E501
             simple_schedule (AutoOrderItemSimpleSchedule): [optional]  # noqa: E501
         """
 
