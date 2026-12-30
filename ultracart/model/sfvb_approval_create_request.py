@@ -38,6 +38,8 @@ def lazy_import():
     from ultracart.model.sfvb_comms_settings_update_request import SfvbCommsSettingsUpdateRequest
     from ultracart.model.sfvb_comms_test_postcard_request import SfvbCommsTestPostcardRequest
     from ultracart.model.sfvb_content_translation_batch_row import SfvbContentTranslationBatchRow
+    from ultracart.model.sfvb_coupon_item_batch_request import SfvbCouponItemBatchRequest
+    from ultracart.model.sfvb_coupon_write import SfvbCouponWrite
     from ultracart.model.sfvb_experiment_start_request import SfvbExperimentStartRequest
     from ultracart.model.sfvb_flow_backfill_request import SfvbFlowBackfillRequest
     from ultracart.model.sfvb_item_attribute_batch_row import SfvbItemAttributeBatchRow
@@ -59,6 +61,8 @@ def lazy_import():
     globals()['SfvbCommsSettingsUpdateRequest'] = SfvbCommsSettingsUpdateRequest
     globals()['SfvbCommsTestPostcardRequest'] = SfvbCommsTestPostcardRequest
     globals()['SfvbContentTranslationBatchRow'] = SfvbContentTranslationBatchRow
+    globals()['SfvbCouponItemBatchRequest'] = SfvbCouponItemBatchRequest
+    globals()['SfvbCouponWrite'] = SfvbCouponWrite
     globals()['SfvbExperimentStartRequest'] = SfvbExperimentStartRequest
     globals()['SfvbFlowBackfillRequest'] = SfvbFlowBackfillRequest
     globals()['SfvbItemAttributeBatchRow'] = SfvbItemAttributeBatchRow
@@ -139,6 +143,10 @@ class SfvbApprovalCreateRequest(ModelNormal):
             'CLI.LOCATION': "cli.location",
             'CONTENT.TRANSLATION_BATCH': "content.translation_batch",
             'ORDER.PII_READ': "order.pii_read",
+            'COUPON.CREATE': "coupon.create",
+            'COUPON.UPDATE': "coupon.update",
+            'COUPON.DELETE': "coupon.delete",
+            'COUPON.ITEM_BATCH': "coupon.item_batch",
         },
     }
 
@@ -174,6 +182,8 @@ class SfvbApprovalCreateRequest(ModelNormal):
             'comms_settings': (SfvbCommsSettingsUpdateRequest,),  # noqa: E501
             'content': (str,),  # noqa: E501
             'content_translation_rows': ([SfvbContentTranslationBatchRow],),  # noqa: E501
+            'coupon_item_batch': (SfvbCouponItemBatchRequest,),  # noqa: E501
+            'coupon_write': (SfvbCouponWrite,),  # noqa: E501
             'delegate_email': (str,),  # noqa: E501
             'experiment_start': (SfvbExperimentStartRequest,),  # noqa: E501
             'flow_backfill': (SfvbFlowBackfillRequest,),  # noqa: E501
@@ -207,6 +217,8 @@ class SfvbApprovalCreateRequest(ModelNormal):
         'comms_settings': 'comms_settings',  # noqa: E501
         'content': 'content',  # noqa: E501
         'content_translation_rows': 'content_translation_rows',  # noqa: E501
+        'coupon_item_batch': 'coupon_item_batch',  # noqa: E501
+        'coupon_write': 'coupon_write',  # noqa: E501
         'delegate_email': 'delegate_email',  # noqa: E501
         'experiment_start': 'experiment_start',  # noqa: E501
         'flow_backfill': 'flow_backfill',  # noqa: E501
@@ -275,6 +287,8 @@ class SfvbApprovalCreateRequest(ModelNormal):
             comms_settings (SfvbCommsSettingsUpdateRequest): [optional]  # noqa: E501
             content (str): For a file.put_script write, the exact script to be written, at most 256 KB, and for a file.put_template write the exact template.  For tracking_html.put, the exact HTML the write will send, at most 256 KB.  UltraCart reviews it and keeps only its hash, so send the same bytes again on the write.  Leave it out for a revert, which names params.version.. [optional]  # noqa: E501
             content_translation_rows ([SfvbContentTranslationBatchRow]): For content.translation_batch, exactly the rows the batch will send - the dry run's change rows, each with blog_post_oid or path, field, language, text and current_sha256.  UltraCart keeps only their hash.. [optional]  # noqa: E501
+            coupon_item_batch (SfvbCouponItemBatchRequest): [optional]  # noqa: E501
+            coupon_write (SfvbCouponWrite): [optional]  # noqa: E501
             delegate_email (str): Optional.  The email of a colleague on this account who should decide the request instead of the person who signed in.  They must hold an admin permission that covers the action; they get an email with a link and decide with their own authenticator code.  Any colleague who can't be used is refused with sfvb.delegate_not_allowed, for every reason alike.  The approval stays yours to poll and use.. [optional]  # noqa: E501
             experiment_start (SfvbExperimentStartRequest): [optional]  # noqa: E501
             flow_backfill (SfvbFlowBackfillRequest): [optional]  # noqa: E501
@@ -385,6 +399,8 @@ class SfvbApprovalCreateRequest(ModelNormal):
             comms_settings (SfvbCommsSettingsUpdateRequest): [optional]  # noqa: E501
             content (str): For a file.put_script write, the exact script to be written, at most 256 KB, and for a file.put_template write the exact template.  For tracking_html.put, the exact HTML the write will send, at most 256 KB.  UltraCart reviews it and keeps only its hash, so send the same bytes again on the write.  Leave it out for a revert, which names params.version.. [optional]  # noqa: E501
             content_translation_rows ([SfvbContentTranslationBatchRow]): For content.translation_batch, exactly the rows the batch will send - the dry run's change rows, each with blog_post_oid or path, field, language, text and current_sha256.  UltraCart keeps only their hash.. [optional]  # noqa: E501
+            coupon_item_batch (SfvbCouponItemBatchRequest): [optional]  # noqa: E501
+            coupon_write (SfvbCouponWrite): [optional]  # noqa: E501
             delegate_email (str): Optional.  The email of a colleague on this account who should decide the request instead of the person who signed in.  They must hold an admin permission that covers the action; they get an email with a link and decide with their own authenticator code.  Any colleague who can't be used is refused with sfvb.delegate_not_allowed, for every reason alike.  The approval stays yours to poll and use.. [optional]  # noqa: E501
             experiment_start (SfvbExperimentStartRequest): [optional]  # noqa: E501
             flow_backfill (SfvbFlowBackfillRequest): [optional]  # noqa: E501
